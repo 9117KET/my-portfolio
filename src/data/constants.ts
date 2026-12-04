@@ -1,115 +1,61 @@
-// Navigation links for the portfolio site
-export const navLinks = [
-  { id: "", name: "about" },
-  { id: "projects", name: "projects" },
-  { id: "experience", name: "experience" },
-  { id: "misc", name: "misc" },
-  { id: "blog", name: "blog" },
+// Site-wide facts: name, tagline, meta, navigation, contact links, CV.
+// Every string here is public.
+
+export const siteName = "Kinlo Tangiri";
+
+/** The only h1 on the home page. */
+export const tagline =
+  "I turn manual work into software, and use AI where it helps.";
+
+/** One title for the home page, in index.html and in Helmet. */
+export const siteTitle =
+  "Kinlo Tangiri, software engineer for AI applications and digitalisation";
+
+export const siteDescription =
+  "Software engineer in Germany. I build AI applications and digitalise manual work. B.Sc. Computer Science, M.Sc. Artificial Intelligence student at FAU.";
+
+/** Canonical host, no trailing slash. */
+export const siteUrl = "https://www.kinloephraim.com";
+
+export interface NavLinkItem {
+  label: string;
+  to: string;
+  /** Other path prefixes that mark this item as the current page. */
+  alsoActiveOn?: string[];
+}
+
+/** Main navigation, in this order. "Download CV" is a separate button. */
+export const navLinks: NavLinkItem[] = [
+  { label: "Work", to: "/work" },
+  { label: "Experience", to: "/experience" },
+  { label: "Writing", to: "/writing", alsoActiveOn: ["/blog"] },
+  { label: "Reading", to: "/reading" },
 ];
 
 export const cvLink =
   "https://drive.google.com/file/d/1CM5guMhGqAP6IXEqFfAu2TynHD5r5rgu/view?usp=sharing";
 
-// Descriptions of types of builds the portfolio owner can perform (resume-aligned)
-export const builds = [
-  "InfraRadar AI (Business Intelligence, React, Supabase, OpenAI)",
-  "AWS Bedrock Knowledge Base (Generative AI, RAG)",
-  "Rate My Professor (Full-Stack, RAG)",
-  "Self-assessment tool and course recommendation prototype (WaziUp)",
-  "BMW Hackathon (Causal Machine Learning)",
-  "KET Academy (e-learning platform for secondary and high school students)",
-  "AI Chatbot, AI Flashcards, Expense Tracker, AI Customer Support",
-  "My portfolio websites",
-  "Brain Tumor Classification, Bank Churn Prediction, Image Generation",
-];
+export const email = "kinlotangiri1@gmail.com";
 
-// Hobbies
-export const hobbies = [
-  "Listening to podcasts (Diary of a CEO, Huberman Lab, Jordan Peterson)",
-  "Watching documentaries, tutorials, and CIA/FBI/Crime series",
-  //"Reading tech articles and self-development books",
-  "Playing Chess",
-  "Playing Table Tennis",
-  "Learning how to play the Piano",
-];
+export interface Contact {
+  id: "github" | "linkedin" | "x" | "email";
+  name: string;
+  link: string;
+}
 
-// Grouping for Skills cards on About page (order: Frontend, Data & ML, DevOps & Tools, Backend)
-export const skillCategories = [
-  {
-    id: "frontend",
-    title: "Frontend",
-    skillNames: [
-      "HTML/CSS",
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Tailwind CSS",
-      "Material-UI",
-    ],
-  },
-  {
-    id: "data-ml",
-    title: "Data & ML",
-    skillNames: [
-      "TensorFlow",
-      "scikit-learn",
-      "pandas",
-      "NumPy",
-      "LangChain",
-      "LangGraph",
-      "Neo4j",
-      "RAG",
-    ],
-  },
-  {
-    id: "devops",
-    title: "DevOps & Tools",
-    skillNames: [
-      "Git",
-      "GitHub",
-      "Docker",
-      "Firebase",
-      "GCP",
-      "AWS",
-      "Vercel",
-      "Supabase",
-      "Salesforce CMS",
-    ],
-  },
-  {
-    id: "backend",
-    title: "Backend",
-    skillNames: [
-      "JavaScript",
-      "TypeScript",
-      "Python",
-      "C/C++",
-      "SQL",
-      "Node.js",
-      "FastAPI",
-      "Flask",
-    ],
-  },
-];
-
-// Contact information (resume-aligned)
-export const contacts = [
-  {
-    id: "github",
-    name: "GitHub",
-    link: "https://github.com/9117KET",
-  },
+export const contacts: Contact[] = [
+  { id: "email", name: "Email", link: `mailto:${email}` },
   {
     id: "linkedin",
     name: "LinkedIn",
     link: "https://www.linkedin.com/in/kinlo-ephriam-tangiri-a70113218/",
   },
-
+  { id: "github", name: "GitHub", link: "https://github.com/9117KET" },
   { id: "x", name: "X", link: "https://x.com/KinloEphriam" },
-  {
-    id: "email",
-    name: "Email",
-    link: "mailto:kinlotangiri1@gmail.com",
-  },
 ];
+
+export function contactLink(id: Contact["id"]): string {
+  const contact = contacts.find((c) => c.id === id);
+  if (!contact) throw new Error(`No contact with id "${id}"`);
+  return contact.link;
+}

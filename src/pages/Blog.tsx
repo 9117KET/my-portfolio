@@ -1,209 +1,72 @@
-import { Helmet } from "react-helmet-async";
-import { canonicalUrl } from "../utils/url";
-import { posts } from "../utils/constants";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router";
 import BlogCard from "../components/BlogCard";
-import { useState, useMemo, useCallback } from "react";
-import { useDebounce } from "../utils/hooks";
-import PageShell from "../components/PageShell";
-import PageHeader from "../components/PageHeader";
-import FilterPills from "../components/FilterPills";
+import Container from "../components/Container";
+import CategoryFilter from "../components/writing/CategoryFilter";
+import PageMeta from "../components/writing/PageMeta";
+import { canonicalFor } from "../components/writing/meta";
+import {
+  postCategories,
+  postsInCategory,
+  sortNewestFirst,
+} from "../components/writing/posts";
+import { posts } from "../data/blog-posts";
 
-// Define categories for filtering
-const categories = ["All", "Post", "Podcast", "Article", "Project Breakdown"];
-
-// Define sort options
-const sortOptions = [
-  { value: "newest", label: "Newest First" },
-  { value: "oldest", label: "Oldest First" },
-  { value: "title-asc", label: "Title (A-Z)" },
-  { value: "title-desc", label: "Title (Z-A)" },
-];
-
+/**
+ * The Writing index. Serves /writing and /blog (one page, one canonical:
+ * /writing). Posts are listed newest first; the category filter is built
+ * from the data and kept in the address (?category=...), so a filtered list
+ * can be linked to and Back works.
+ */
 export default function Blog() {
-  // State to keep track of the selected category
-  const [selectedCategory, setSelectedCategory] = useState(categories[0]);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [sortBy, setSortBy] = useState("newest");
+  const [params, setParams] = useSearchParams();
+  const sorted = useMemo(() => sortNewestFirst(posts), []);
+  const categories = useMemo(() => postCategories(sorted), [sorted]);
 
-  // Debounce the search query to prevent excessive filtering
-  const debouncedSearchQuery = useDebounce(searchQuery, 300);
+  const asked = params.get("category");
+  const selected = asked !== null && categories.includes(asked) ? asked : null;
+  const shown = postsInCategory(sorted, selected);
 
-  // Clear search function
-  const clearSearch = useCallback(() => {
-    setSearchQuery("");
-  }, []);
-
-  // Filter and sort posts
-  const filteredAndSortedPosts = useMemo(() => {
-    // First filter posts
-    const filtered = posts.filter((post) => {
-      const matchesCategory =
-        selectedCategory === "All" || post.category === selectedCategory;
-
-      // If no search query, only filter by category
-      if (!debouncedSearchQuery) {
-        return matchesCategory;
-      }
-
-      // Search across multiple fields
-      const searchLower = debouncedSearchQuery.toLowerCase();
-      const matchesSearch =
-        post.title.toLowerCase().includes(searchLower) ||
-        post.description.toLowerCase().includes(searchLower) ||
-        post.category.toLowerCase().includes(searchLower);
-
-      return matchesCategory && matchesSearch;
+  const select = (category: string | null) => {
+    setParams(category === null ? {} : { category }, {
+      replace: true,
+      preventScrollReset: true,
     });
-
-    // Then sort posts
-    const sorted = [...filtered].sort((a, b) => {
-      switch (sortBy) {
-        case "newest":
-          return new Date(b.date).getTime() - new Date(a.date).getTime();
-        case "oldest":
-          return new Date(a.date).getTime() - new Date(b.date).getTime();
-        case "title-asc":
-          return a.title.localeCompare(b.title);
-        case "title-desc":
-          return b.title.localeCompare(a.title);
-        default:
-          return 0;
-      }
-    });
-
-    return sorted;
-  }, [selectedCategory, debouncedSearchQuery, sortBy]);
+  };
 
   return (
-    <div className="min-h-screen">
-      <Helmet>
-        <link rel="canonical" href={canonicalUrl()} />
-        <title>Blog | Kinlo Ephriam Tangiri</title>
-        <meta
-          name="description"
-          content="Read my latest thoughts and insights on technology, programming, AI/ML, and more. I actively share my knowledge and insights through writing on various professional platforms."
-        />
-        <meta
-          name="keywords"
-          content="blog, technology, programming, AI, machine learning, software engineering, tech insights, Kinlo Ephriam Tangiri"
-        />
-        <meta property="og:title" content="Blog | Kinlo Ephriam Tangiri" />
-        <meta
-          property="og:description"
-          content="Read my latest thoughts and insights on technology, programming, AI/ML, and more."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={canonicalUrl()} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Blog | Kinlo Ephriam Tangiri" />
-        <meta
-          name="twitter:description"
-          content="Read my latest thoughts and insights on technology, programming, AI/ML, and more."
-        />
-      </Helmet>
-      <PageShell>
-        <div className="mt-5 p-2 sm:p-4 md:p-8">
-          <PageHeader title="Blog">
-            Thoughts, insights, and experiences in tech and beyond.
-          </PageHeader>
+    <Container className="pb-[88px] pt-14">
+      {/* One canonical for both addresses: /blog is the old name. */}
+      <PageMeta title="Writing" canonical={canonicalFor("/writing")} />
+      <div className="max-w-[70ch]">
+        <h1 className="text-[clamp(36px,4.6vw,56px)] leading-[1.05]">
+          Writing
+        </h1>
 
-          {/* Search and Sort Controls */}
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
-            {/* Search Bar */}
-            <div className="w-full md:w-1/2">
-              <div className="relative">
-                <input
-                  type="text"
-                  aria-label="Search posts"
-                  placeholder="Search posts by title, description, or category..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg border border-outline-variant/30 bg-surface-container-lowest text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/40 focus:border-transparent pr-10"
-                />
-                {searchQuery && (
-                  <button
-                    onClick={clearSearch}
-                    aria-label="Clear search"
-                    className="absolute right-10 top-2.5 text-outline hover:text-on-surface transition-colors"
-                  >
-                    <svg
-                      className="h-5 w-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M6 18L18 6M6 6l12 12"
-                      />
-                    </svg>
-                  </button>
-                )}
-                <svg
-                  className="absolute right-3 top-2.5 h-5 w-5 text-outline"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                  />
-                </svg>
-              </div>
-            </div>
-
-            {/* Sort Dropdown */}
-            <div className="w-full md:w-1/3">
-              <select
-                aria-label="Sort posts"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="w-full px-4 py-2 rounded-lg border border-outline-variant/30 bg-surface-container-low text-on-surface focus:ring-2 focus:ring-primary/40 focus:border-transparent"
-              >
-                {sortOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <FilterPills
+        <div className="mt-8">
+          <CategoryFilter
             categories={categories}
-            selected={selectedCategory}
-            onSelect={setSelectedCategory}
-            noun="posts"
+            selected={selected}
+            onSelect={select}
           />
-
-          {/* Blog Posts Grid */}
-          <div className="grid gap-6 md:gap-8">
-            {filteredAndSortedPosts.length > 0 ? (
-              filteredAndSortedPosts.map((post) => (
-                <BlogCard
-                  key={post.id}
-                  id={post.id}
-                  title={post.title}
-                  date={post.date}
-                  category={post.category}
-                  description={post.description}
-                />
-              ))
-            ) : (
-              <div className="text-center py-12">
-                <p className="text-on-surface-variant">
-                  No posts found matching your criteria.
-                </p>
-              </div>
-            )}
-          </div>
         </div>
-      </PageShell>
-    </div>
+
+        <p className="mt-8 text-[15px] text-muted" aria-live="polite">
+          {shown.length === 1 ? "1 post" : `${shown.length} posts`}
+        </p>
+        <ul className="mt-2 border-t border-rule">
+          {shown.map((post) => (
+            <BlogCard
+              key={post.id}
+              id={post.id}
+              title={post.title}
+              date={post.date}
+              category={post.category}
+              description={post.description}
+            />
+          ))}
+        </ul>
+      </div>
+    </Container>
   );
 }

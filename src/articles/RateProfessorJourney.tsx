@@ -7,22 +7,21 @@ export default function RateProfessorJourney() {
           Introduction
         </h2>
         <p className="mb-4">
-          Rate My Professor AI Assistant is a production-grade platform that
-          enables Constructor University students to anonymously rate their
-          professors and access intelligent, context-aware insights through an
-          AI-powered chat interface. The platform transforms traditional review
-          systems by leveraging Retrieval-Augmented Generation (RAG)
-          architecture to deliver actionable recommendations based on real
-          student experiences.
+          Rate My Professor AI Assistant is a platform that lets Constructor
+          University students rate their professors and access intelligent,
+          context-aware insights through an AI-powered chat interface. The
+          platform transforms traditional review systems by leveraging
+          Retrieval-Augmented Generation (RAG) architecture to deliver
+          actionable recommendations based on real student experiences.
         </p>
         <p className="mb-4">
           The motivation for creating this platform stemmed from critical gaps
           in the existing university review system: manual submission processes,
-          lack of anonymity, limited accessibility, and most importantly, the
-          inability for students to share experiences with each other. This
-          platform addresses these challenges by providing a modern, AI-enhanced
-          solution that empowers students to make informed decisions about
-          course selection and professor preferences.
+          limited accessibility, and most importantly, the inability for
+          students to share experiences with each other. This platform addresses
+          these challenges by providing a modern, AI-enhanced solution that
+          empowers students to make informed decisions about course selection
+          and professor preferences.
         </p>
         <p className="mb-4">
           <strong>Business Problem:</strong> Students at Constructor University
@@ -34,12 +33,12 @@ export default function RateProfessorJourney() {
           students.
         </p>
         <p>
-          <strong>Solution Value Proposition:</strong> A real-time, anonymous,
-          AI-powered platform that aggregates student experiences, enables
-          semantic search through reviews, and provides intelligent
-          recommendations through natural language interaction. The platform
-          democratizes access to professor information and creates a
-          knowledge-sharing ecosystem within the student community.
+          <strong>Solution Value Proposition:</strong> A real-time, AI-powered
+          platform that aggregates student experiences, enables semantic search
+          through reviews, and provides intelligent recommendations through
+          natural language interaction. The platform democratizes access to
+          professor information and creates a knowledge-sharing ecosystem within
+          the student community.
         </p>
       </section>
 
@@ -384,10 +383,6 @@ export default function RateProfessorJourney() {
             hours to seconds
           </li>
           <li>
-            <strong>Anonymity & Privacy:</strong> Anonymous review submission
-            encourages honest feedback without fear of academic repercussions
-          </li>
-          <li>
             <strong>Accessibility:</strong> 24/7 availability enables students
             to access information when making time-sensitive registration
             decisions
@@ -503,7 +498,7 @@ export default function RateProfessorJourney() {
           </li>
           <li>
             <strong>Rate Limiting:</strong> IP-based rate limiting prevents
-            abuse while maintaining user anonymity, protecting system resources
+            abuse without user accounts, protecting system resources
           </li>
           <li>
             <strong>Monitoring & Alerting:</strong> System health monitoring
@@ -648,11 +643,6 @@ export default function RateProfessorJourney() {
         <h3 className="text-xl font-semibold mb-2">Privacy-First Design</h3>
         <ul className="list-disc pl-6 space-y-2 mb-4">
           <li>
-            <strong>Anonymous Review Submission:</strong> Reviews are stored
-            without user identification, ensuring true anonymity and encouraging
-            honest feedback
-          </li>
-          <li>
             <strong>IP-Based Rate Limiting:</strong> Prevents abuse without
             requiring user accounts, maintaining privacy while protecting system
             resources
@@ -754,8 +744,7 @@ export default function RateProfessorJourney() {
           The system's architecture balances multiple competing concerns:
           performance and cost, scalability and simplicity, privacy and
           functionality. By leveraging managed services and serverless
-          architectures, the platform achieves enterprise-grade capabilities
-          with startup-level operational complexity.
+          architectures, the platform keeps its operational complexity low.
         </p>
         <p className="mb-4">
           <strong>Key Architectural Takeaways:</strong>
@@ -782,11 +771,11 @@ export default function RateProfessorJourney() {
           </li>
         </ul>
         <p>
-          This platform represents a production-ready implementation of RAG
-          architecture that delivers tangible business value while maintaining
-          scalability, security, and user experience standards. The architecture
-          provides a foundation for expansion to multiple universities and
-          enhancement with advanced AI capabilities.
+          This platform is an implementation of RAG architecture that delivers
+          tangible business value while maintaining scalability, security, and
+          user experience standards. The architecture provides a foundation for
+          expansion to multiple universities and enhancement with advanced AI
+          capabilities.
         </p>
       </section>
     </div>

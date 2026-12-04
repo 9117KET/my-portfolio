@@ -16,9 +16,9 @@ export default function RateProfessorLegal() {
 
         <p>
           For the past 3+ months, I have been developing a Rate My Professor
-          website that helps students in my university anonymously rate
-          professors and share their experiences through this platform within
-          seconds and at any time (which by the way is visible to everyone)
+          website that helps students in my university rate professors and share
+          their experiences through this platform within seconds and at any time
+          (which by the way is visible to everyone)
         </p>
 
         <p>

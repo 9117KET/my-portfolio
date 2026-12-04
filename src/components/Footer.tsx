@@ -1,49 +1,48 @@
-import { contacts } from "../utils/constants";
+import { contactLink, cvLink } from "../data/constants";
+import ButtonLink from "./ButtonLink";
+import Container from "./Container";
+import ExternalLink from "./ExternalLink";
 
-type FooterLink = {
-  id: string;
-  name: string;
-  link: string;
-};
-
-function pickFooterLinks(all: FooterLink[]): FooterLink[] {
-  const preferred = new Set(["github", "linkedin", "email"]);
-  const picked = all.filter((c) => preferred.has(c.id));
-  return picked.length > 0 ? picked : all.slice(0, 3);
-}
-
+/** Contact block at the end of every page. Anchor: #contact. */
 export default function Footer() {
-  const links = pickFooterLinks(contacts);
-
   return (
-    <footer className="w-full border-t border-outline-variant/30 bg-surface-container-lowest">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
-        <div className="text-center md:text-left">
-          <div className="text-primary font-bold tracking-tighter">
-            <span className="text-primary/70">{`<`}</span>KET
-            <span className="text-primary/70">{`/>`}</span>
-          </div>
-          <p className="font-label text-[10px] tracking-widest uppercase text-on-surface-variant mt-2">
-            © {new Date().getFullYear()}
+    <footer id="contact" className="border-t border-rule">
+      <Container className="flex flex-wrap justify-between gap-10 py-14">
+        <div className="min-w-0 flex-[1_1_380px]">
+          <h2 className="font-heading text-[28px] font-[650] leading-tight sm:text-[34px]">
+            Get in touch
+          </h2>
+          <p className="mt-3.5 max-w-[30em] text-ink-soft">
+            Email is the fastest way to reach me. English, or German at B1.
+          </p>
+          <p className="mt-5 flex flex-wrap gap-3.5">
+            <ButtonLink href={contactLink("email")} variant="accent">
+              Write an email
+            </ButtonLink>
+            <ButtonLink href={cvLink} variant="outline">
+              Download CV (PDF)
+            </ButtonLink>
           </p>
         </div>
-
-        <nav aria-label="Footer links" className="flex gap-10">
-          {links.map((l) => (
-            <a
-              key={l.id}
-              href={l.link}
-              target={l.link.startsWith("http") ? "_blank" : undefined}
-              rel={
-                l.link.startsWith("http") ? "noopener noreferrer" : undefined
-              }
-              className="font-label text-[10px] tracking-widest uppercase text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40 rounded"
+        <ul className="flex flex-[0_1_300px] flex-col gap-1.5 text-base">
+          <li>
+            <ExternalLink
+              href={contactLink("linkedin")}
+              className="inline-flex min-h-11 items-center"
             >
-              {l.name}
-            </a>
-          ))}
-        </nav>
-      </div>
+              LinkedIn
+            </ExternalLink>
+          </li>
+          <li>
+            <ExternalLink
+              href={contactLink("github")}
+              className="inline-flex min-h-11 items-center"
+            >
+              GitHub
+            </ExternalLink>
+          </li>
+        </ul>
+      </Container>
     </footer>
   );
 }

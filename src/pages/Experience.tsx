@@ -1,85 +1,43 @@
-import { useState } from "react";
-import Experience from "../components/Experience";
-import { experience } from "../utils/constants";
-import { Helmet } from "react-helmet-async";
-import { canonicalUrl } from "../utils/url";
-import PageShell from "../components/PageShell";
-import PageHeader from "../components/PageHeader";
-import FilterPills from "../components/FilterPills";
+import Container from "../components/Container";
+import RoleRow from "../components/experience/RoleRow";
+import PageMeta from "../components/writing/PageMeta";
+import { education } from "../data/education";
+import { experience } from "../data/experience";
 
-const categories = [
-  "All",
-  "Software Development",
-  "Education",
-  "Management & Others",
-];
+const intro = "Every role, newest first, with what I did in each.";
 
-export default function Experiences() {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const filteredExperiences = experience.filter(
-    (exp) => selectedCategory === "All" || exp.category === selectedCategory,
-  );
-
+/**
+ * All roles in the order of src/data/experience.ts (newest first), then
+ * education, written as on Home: "degree, school, when".
+ */
+export default function Experience() {
   return (
-    <div className="min-h-screen">
-      <Helmet>
-        <link rel="canonical" href={canonicalUrl()} />
-        <title>Experience | Kinlo Ephriam Tangiri</title>
-        <meta
-          name="description"
-          content="My professional experience including software engineering internships, project management roles, teaching assistant positions, and leadership roles at Constructor University and various organizations."
-        />
-        <meta
-          name="keywords"
-          content="software engineering experience, project management, teaching assistant, internships, professional experience, Constructor University"
-        />
-        <meta
-          property="og:title"
-          content="Experience | Kinlo Ephriam Tangiri"
-        />
-        <meta
-          property="og:description"
-          content="My professional experience including software engineering internships, project management roles, teaching assistant positions, and leadership roles."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={canonicalUrl()} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Experience | Kinlo Ephriam Tangiri"
-        />
-        <meta
-          name="twitter:description"
-          content="My professional experience including software engineering internships, project management roles, teaching assistant positions, and leadership roles."
-        />
-      </Helmet>
-      <PageShell>
-        <div className="mt-5 p-2 sm:p-4 md:p-8">
-          <PageHeader title="Experience">
-            A blend of challenging and rewarding roles that have shaped my
-            growth as a self-driven professional.
-          </PageHeader>
+    <Container className="pb-[88px] pt-14">
+      <PageMeta title="Experience" description={intro} />
+      <h1 className="text-[clamp(36px,4.6vw,56px)] leading-[1.05]">
+        Experience
+      </h1>
+      <p className="mt-4 max-w-[36em] text-[20px] text-ink-soft">{intro}</p>
 
-          <FilterPills
-            categories={categories}
-            selected={selectedCategory}
-            onSelect={setSelectedCategory}
-            noun="experiences"
-          />
+      <ul className="mt-12 border-t border-rule">
+        {experience.map((role) => (
+          <RoleRow key={role.id} role={role} />
+        ))}
+      </ul>
 
-          <div className="relative flex py-4 items-center group">
-            <div className="flex-grow border-t border-outline-variant/30"></div>
-            <span className="text-sm font-medium flex-shrink mx-4 text-on-surface-variant">
-              {selectedCategory === "All" ? "All roles" : selectedCategory}
-            </span>
-            <div className="flex-grow border-t border-outline-variant/30"></div>
-          </div>
-
-          <div className="mt-6">
-            <Experience experiences={filteredExperiences} />
-          </div>
-        </div>
-      </PageShell>
-    </div>
+      <section className="mt-16" aria-labelledby="education">
+        <h2 id="education" className="text-[28px] leading-tight">
+          Education
+        </h2>
+        <ul className="mt-4 border-t border-rule">
+          {education.map((item) => (
+            <li key={item.degree} className="border-b border-rule py-5">
+              <span className="font-semibold">{item.degree}</span>,{" "}
+              {item.school}, {item.when}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </Container>
   );
 }

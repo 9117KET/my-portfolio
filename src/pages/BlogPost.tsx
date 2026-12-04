@@ -1,51 +1,76 @@
-import { Suspense, lazy } from "react";
-import { formatDate } from "../utils/Date";
+import {
+  Suspense,
+  lazy,
+  type ComponentType,
+  type LazyExoticComponent,
+} from "react";
 import ShareButton from "../components/ShareButton";
-import { useLocation } from "react-router-dom";
+import { isoDate } from "../components/writing/posts";
+import { canonicalUrl } from "../utils/url";
+import { formatDate } from "../utils/Date";
 
-// Lazy load article components for better performance
-const AIAfrica = lazy(() => import("../articles/AIAfrica"));
-const KETAcademyPodcast = lazy(() => import("../articles/KETAcademyPodcast"));
-const MLBasics = lazy(() => import("../articles/MLBasics"));
-const ReactPatterns = lazy(() => import("../articles/ReactPatterns"));
-const TypeScriptTips = lazy(() => import("../articles/TypeScriptTips"));
-const AIEthics = lazy(() => import("../articles/AIEthics"));
-const PhilEthics = lazy(() => import("../articles/PhilEthics"));
-const KETAcademyJourney = lazy(() => import("../articles/KETAcademyJourney"));
-const RateProfessorJourney = lazy(
-  () => import("../articles/RateProfessorJourney"),
-);
-const DeepblockJourney = lazy(() => import("../articles/DeepblockJourney"));
-const LLMUnderstanding = lazy(() => import("../articles/LLMUnderstanding"));
-const AIHumanDev = lazy(() => import("../articles/AIHumanDev"));
-const CodeReadingSkills = lazy(() => import("../articles/CodeReadingSkills"));
-const AIAndLearning = lazy(() => import("../articles/AIAndLearning"));
-const RateProfessorLegal = lazy(() => import("../articles/RateProfessorLegal"));
-const AWSBedrockRAG = lazy(() => import("../articles/AWSBedrockRAG"));
-const IoTRecommendationFramework = lazy(
-  () => import("../articles/IoTRecommendationFramework"),
-);
-const Neo4jGenAIWorkshop = lazy(() => import("../articles/Neo4jGenAIWorkshop"));
-const OntologyPhysicsTutor = lazy(
-  () => import("../articles/OntologyPhysicsTutor"),
-);
+// Each article is its own chunk, keyed by the `content` field of the post.
+const articles = new Map<string, LazyExoticComponent<ComponentType>>([
+  ["AIAfrica", lazy(() => import("../articles/AIAfrica"))],
+  ["KETAcademyPodcast", lazy(() => import("../articles/KETAcademyPodcast"))],
+  ["MLBasics", lazy(() => import("../articles/MLBasics"))],
+  ["ReactPatterns", lazy(() => import("../articles/ReactPatterns"))],
+  ["TypeScriptTips", lazy(() => import("../articles/TypeScriptTips"))],
+  ["AIEthics", lazy(() => import("../articles/AIEthics"))],
+  ["PhilEthics", lazy(() => import("../articles/PhilEthics"))],
+  ["KETAcademyJourney", lazy(() => import("../articles/KETAcademyJourney"))],
+  [
+    "RateProfessorJourney",
+    lazy(() => import("../articles/RateProfessorJourney")),
+  ],
+  ["DeepblockJourney", lazy(() => import("../articles/DeepblockJourney"))],
+  ["LLMUnderstanding", lazy(() => import("../articles/LLMUnderstanding"))],
+  ["AIHumanDev", lazy(() => import("../articles/AIHumanDev"))],
+  ["CodeReadingSkills", lazy(() => import("../articles/CodeReadingSkills"))],
+  ["AIAndLearning", lazy(() => import("../articles/AIAndLearning"))],
+  ["RateProfessorLegal", lazy(() => import("../articles/RateProfessorLegal"))],
+  ["AWSBedrockRAG", lazy(() => import("../articles/AWSBedrockRAG"))],
+  [
+    "IoTRecommendationFramework",
+    lazy(() => import("../articles/IoTRecommendationFramework")),
+  ],
+  ["Neo4jGenAIWorkshop", lazy(() => import("../articles/Neo4jGenAIWorkshop"))],
+  [
+    "OntologyPhysicsTutor",
+    lazy(() => import("../articles/OntologyPhysicsTutor")),
+  ],
+]);
 
-// Loading fallback for articles
-const ArticleLoader = () => (
-  <div className="flex items-center justify-center py-12">
-    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-    <span className="ml-3 text-on-surface-variant">Loading article...</span>
-  </div>
-);
+// The article files were written for the old design. Their headings, lists,
+// code and tables are restyled here, from the wrapper, so the 19 files keep
+// their markup. Descendant selectors ([&_h2]) outrank the files' own
+// utilities, so the tokens win. Wide blocks scroll inside themselves.
+const body = [
+  "text-[17px] leading-[1.65] text-ink-soft",
+  "[&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:font-heading [&_h2]:text-[28px] [&_h2]:font-[650] [&_h2]:leading-tight [&_h2]:text-ink",
+  "[&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:font-heading [&_h3]:text-[22px] [&_h3]:font-[650] [&_h3]:leading-snug [&_h3]:text-ink",
+  "[&_h4]:mt-6 [&_h4]:mb-2 [&_h4]:font-heading [&_h4]:text-[19px] [&_h4]:font-[650] [&_h4]:text-ink",
+  "[&_strong]:font-semibold [&_strong]:text-ink",
+  "[&_a]:text-accent [&_a]:underline [&_a:hover]:text-ink",
+  "[&_li]:pl-1 [&_ul]:marker:text-muted [&_ol]:marker:text-muted",
+  "[&_code]:font-mono [&_code]:text-[15px]",
+  "[&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded-panel [&_pre]:border [&_pre]:border-rule [&_pre]:bg-surface [&_pre]:p-4 [&_pre]:text-[15px]",
+  "[&_.font-mono]:max-w-full [&_.font-mono]:overflow-x-auto",
+  "[&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_table]:text-[15px]",
+  "[&_.bg-surface-container]:bg-surface [&_.bg-surface-container]:border [&_.bg-surface-container]:border-rule [&_.bg-surface-container>:first-child]:mt-0",
+  "[overflow-wrap:anywhere]",
+].join(" ");
 
 interface BlogPostProps {
   title: string;
   date: string;
+  /** Key of the article component, from the post's `content` field. */
   content: string;
   category: string;
   description?: string;
 }
 
+/** The article column: date and category once, title, lead, Share, body. */
 export default function BlogPost({
   title,
   date,
@@ -53,102 +78,45 @@ export default function BlogPost({
   category,
   description = "",
 }: BlogPostProps) {
-  const location = useLocation();
-  const currentUrl = new URL(
-    location.pathname,
-    window.location.origin,
-  ).toString();
-
-  const renderContent = () => {
-    const ArticleComponent = () => {
-      switch (content) {
-        case "AIAfrica":
-          return <AIAfrica />;
-        case "KETAcademyPodcast":
-          return <KETAcademyPodcast />;
-        case "MLBasics":
-          return <MLBasics />;
-        case "ReactPatterns":
-          return <ReactPatterns />;
-        case "TypeScriptTips":
-          return <TypeScriptTips />;
-        case "AIEthics":
-          return <AIEthics />;
-        case "PhilEthics":
-          return <PhilEthics />;
-        case "KETAcademyJourney":
-          return <KETAcademyJourney />;
-        case "RateProfessorJourney":
-          return <RateProfessorJourney />;
-        case "DeepblockJourney":
-          return <DeepblockJourney />;
-        case "RateProfessorLegal":
-          return <RateProfessorLegal />;
-        case "LLMUnderstanding":
-          return <LLMUnderstanding />;
-        case "AIHumanDev":
-          return <AIHumanDev />;
-        case "CodeReadingSkills":
-          return <CodeReadingSkills />;
-        case "AIAndLearning":
-          return <AIAndLearning />;
-        case "AWSBedrockRAG":
-          return <AWSBedrockRAG />;
-        case "IoTRecommendationFramework":
-          return <IoTRecommendationFramework />;
-        case "Neo4jGenAIWorkshop":
-          return <Neo4jGenAIWorkshop />;
-        case "OntologyPhysicsTutor":
-          return <OntologyPhysicsTutor />;
-        default:
-          return <p>No content found</p>;
-      }
-    };
-
-    return (
-      <Suspense fallback={<ArticleLoader />}>
-        <ArticleComponent />
-      </Suspense>
-    );
-  };
+  const Article = articles.get(content);
 
   return (
     <article>
-      <header className="mb-10">
-        <div className="flex items-start justify-between gap-6">
-          <div className="min-w-0">
-            <div className="flex items-center gap-4 text-outline font-label text-[11px] uppercase tracking-[0.2em] mb-4">
-              <span>{formatDate(date)}</span>
-              <span className="w-1 h-1 rounded-full bg-outline"></span>
-              <span className="text-on-surface-variant">{category}</span>
-            </div>
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter leading-[1.1] text-on-surface">
-              {title}
-            </h1>
-            {description ? (
-              <p className="text-xl text-on-surface-variant font-light leading-relaxed mt-5">
-                {description}
-              </p>
-            ) : null}
-          </div>
-
-          <div className="shrink-0 pt-2">
-            <ShareButton
-              title={title}
-              url={currentUrl}
-              description={description}
-            />
-          </div>
+      <header>
+        <p className="text-[15px] text-muted">
+          <time dateTime={isoDate(date)}>{formatDate(date)}</time>, {category}
+        </p>
+        <h1 className="mt-3 text-[clamp(34px,4.4vw,52px)] leading-[1.08]">
+          {title}
+        </h1>
+        {description ? (
+          <p className="mt-5 text-[20px] leading-normal text-ink-soft">
+            {description}
+          </p>
+        ) : null}
+        <div className="mt-6">
+          <ShareButton
+            title={title}
+            url={canonicalUrl()}
+            description={description}
+          />
         </div>
       </header>
-      {renderContent()}
-      <div className="mt-16 pt-10 border-t border-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <p className="text-sm text-on-surface-variant font-label tracking-widest uppercase">
-          Published: {formatDate(date)}
-        </p>
-        <span className="inline-flex w-fit px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase bg-primary/10 text-primary border border-primary/20">
-          {category}
-        </span>
+
+      <div className={`mt-10 border-t border-rule pt-2 ${body}`}>
+        {Article ? (
+          <Suspense
+            fallback={
+              <p role="status" className="py-12 text-muted">
+                Loading the article…
+              </p>
+            }
+          >
+            <Article />
+          </Suspense>
+        ) : (
+          <p className="py-12">This article is not available.</p>
+        )}
       </div>
     </article>
   );

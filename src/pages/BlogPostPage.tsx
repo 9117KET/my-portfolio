@@ -1,103 +1,77 @@
-import { Helmet } from "react-helmet-async";
-import { Link, useParams } from "react-router-dom";
-import BlogPost from "./BlogPost";
-import { posts } from "../utils/constants";
-import GoBack from "../components/GoBack";
-import PageShell from "../components/PageShell";
-import { canonicalUrl } from "../utils/url";
+import { useParams } from "react-router";
+import ButtonLink from "../components/ButtonLink";
+import Container from "../components/Container";
+import BackToWriting from "../components/writing/BackToWriting";
+import PageMeta from "../components/writing/PageMeta";
+import { isoDate } from "../components/writing/posts";
+import { posts } from "../data/blog-posts";
+import { siteName, siteUrl } from "../data/constants";
 import type { Post } from "../types/post";
+import { canonicalUrl } from "../utils/url";
+import BlogPost from "./BlogPost";
 
-// Helper to generate JSON-LD structured data for SEO.
-// This describes the current blog post as a Schema.org BlogPosting,
-// which search engines can use to show rich results.
-const generateStructuredData = (post: Post, url: string) => {
+/** Schema.org BlogPosting, so search engines can show the post as an article. */
+function structuredData(post: Post, url: string) {
+  const published = isoDate(post.date) ?? post.date;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
-    author: {
-      "@type": "Person",
-      name: "Kinlo Ephriam Tangiri",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Kinlo Ephriam Portfolio",
-      url: window.location.origin,
-    },
-    datePublished: post.date,
-    dateModified: post.date,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": url,
-    },
+    author: { "@type": "Person", name: siteName, url: siteUrl },
+    datePublished: published,
+    dateModified: published,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };
-};
+}
 
+/** /blog/:postId. An unknown id keeps the address and says so, with noindex. */
 export default function BlogPostPage() {
   const { postId } = useParams();
   const post = posts.find((p) => p.id === postId);
 
   if (!post) {
     return (
-      <PageShell>
-        <Helmet>
-          <title>Post Not Found | Kinlo Ephriam Tangiri</title>
-          <meta
-            name="description"
-            content="The requested blog post could not be found."
-          />
-          <meta name="robots" content="noindex, nofollow" />
-        </Helmet>
-        <div className="max-w-3xl mx-auto py-16 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4 text-on-surface">
-            Post not found
-          </h1>
-          <p className="text-lg text-on-surface-variant mb-8">
-            The blog post you're looking for doesn't exist or may have been
-            moved.
-          </p>
-          <Link
-            to="/blog"
-            className="inline-block px-6 py-3 bg-primary text-on-primary rounded-lg hover:bg-primary/85 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40"
-          >
-            Back to blog
-          </Link>
+      <Container className="pb-24 pt-10">
+        <PageMeta title="Post not found" noindex />
+        <BackToWriting />
+        <h1 className="mt-10 text-[clamp(36px,4.6vw,56px)] leading-[1.05]">
+          Post not found
+        </h1>
+        <p className="mt-4 max-w-[36em] text-[20px] text-ink-soft">
+          There is no post at this address.
+        </p>
+        <div className="mt-9">
+          <ButtonLink to="/writing">See all posts</ButtonLink>
         </div>
-      </PageShell>
+      </Container>
     );
   }
 
   return (
-    <PageShell>
-      <Helmet>
-        <title>{post.title} | Kinlo Ephriam Tangiri</title>
-        <meta name="description" content={post.description} />
-        <link rel="canonical" href={canonicalUrl()} />
-        <meta property="og:title" content={post.title} />
-        <meta property="og:description" content={post.description} />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={canonicalUrl()} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={post.title} />
-        <meta name="twitter:description" content={post.description} />
+    <Container className="pb-24 pt-10">
+      <PageMeta
+        title={post.title}
+        description={post.description}
+        type="article"
+      >
         <script type="application/ld+json">
-          {JSON.stringify(generateStructuredData(post, canonicalUrl()))}
+          {JSON.stringify(structuredData(post, canonicalUrl()))}
         </script>
-      </Helmet>
+      </PageMeta>
 
-      <div className="max-w-3xl mx-auto">
-        <div className="mb-8 -ml-3">
-          <GoBack />
+      <div className="max-w-[65ch]">
+        <BackToWriting />
+        <div className="mt-8">
+          <BlogPost
+            title={post.title}
+            category={post.category}
+            content={post.content}
+            date={post.date}
+            description={post.description}
+          />
         </div>
-        <BlogPost
-          title={post.title}
-          category={post.category}
-          content={post.content}
-          date={post.date}
-          description={post.description}
-        />
       </div>
-    </PageShell>
+    </Container>
   );
 }

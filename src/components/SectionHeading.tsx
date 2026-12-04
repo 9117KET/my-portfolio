@@ -4,27 +4,41 @@ interface SectionHeadingProps {
   children: ReactNode;
   /** Optional anchor id, so the heading can be linked to directly. */
   id?: string;
+  /** Heading level; sections under the page h1 are h2. */
+  level?: 2 | 3;
+  /** Optional link shown at the right, e.g. "All 9 projects". */
+  action?: ReactNode;
   className?: string;
 }
 
-/**
- * Section label with a rule running out to the right. A real <h2>, so the
- * page has a usable heading outline rather than styled spans.
- */
+/** A section title in the heading face, sentence case, with an optional link. */
 export default function SectionHeading({
   children,
   id,
+  level = 2,
+  action,
   className = "",
 }: SectionHeadingProps) {
+  const Tag = level === 2 ? "h2" : "h3";
+  const size =
+    level === 2
+      ? "text-[28px] leading-tight sm:text-[34px]"
+      : "text-[22px] leading-snug";
+  const heading = (
+    <Tag id={id} className={`font-heading font-[650] ${size}`}>
+      {children}
+    </Tag>
+  );
+
+  if (!action) {
+    return className ? <div className={className}>{heading}</div> : heading;
+  }
   return (
-    <h2 id={id} className={`mb-6 flex items-center gap-4 ${className}`}>
-      <span className="font-label text-xs uppercase tracking-[0.25em] text-on-surface-variant">
-        {children}
-      </span>
-      <span
-        className="h-px flex-1 bg-outline-variant/60"
-        aria-hidden="true"
-      ></span>
-    </h2>
+    <div
+      className={`flex flex-wrap items-baseline justify-between gap-3 ${className}`.trim()}
+    >
+      {heading}
+      {action}
+    </div>
   );
 }

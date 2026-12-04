@@ -138,38 +138,6 @@ export default function KETAcademyJourney() {
         </div>
       </section>
 
-      {/* Challenges and Solutions */}
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold mb-4 text-on-surface">
-          Challenges and Solutions
-        </h2>
-        {/* Add content about specific challenges and how they were overcome */}
-      </section>
-
-      {/* Impact and Metrics */}
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold mb-4 text-on-surface">
-          Impact and Results
-        </h2>
-        {/* Add content about the project's impact */}
-      </section>
-
-      {/* Project Architecture Image */}
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold mb-4 text-on-surface">
-          Project Architecture Image
-        </h2>
-        <img
-          src="path/to/your/architecture-image.png"
-          alt="Project Architecture"
-          className="w-full h-auto"
-        />
-        <p className="mt-4">
-          This image illustrates the architecture of the KET Academy platform,
-          showcasing the integration of various components and technologies.
-        </p>
-      </section>
-
       {/* Future Plans and Roadmap */}
       <section className="mb-8">
         <h2 className="text-2xl font-bold mb-4 text-on-surface">

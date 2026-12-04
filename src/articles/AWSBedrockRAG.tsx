@@ -12,7 +12,7 @@ export default function AWSBedrockRAG() {
           knowledge.
         </p>
         <p className="mb-6">
-          As part of my AWS Nanodegree program, I developed a production-ready{" "}
+          As part of my AWS Nanodegree program, I developed a{" "}
           <strong>Document Query Platform</strong> that leverages{" "}
           <strong>Retrieval-Augmented Generation (RAG)</strong> and{" "}
           <strong>Amazon Bedrock</strong> to transform how organizations access
@@ -124,7 +124,6 @@ export default function AWSBedrockRAG() {
           <div className="mb-2">
             └───────┬───────────────────────────────┬─────────────────────┘
           </div>
-          <div className="mb-2"> ↕ ↕</div>
           <div className="mb-2"> │ │</div>
           <div className="mb-2"> ▼ ▲</div>
           <div className="mb-2">
@@ -141,7 +140,6 @@ export default function AWSBedrockRAG() {
           <div className="mb-2">
             └───────────────────────┬─────────────────────────────────────┘
           </div>
-          <div className="mb-2"> ↕</div>
           <div className="mb-2"> │</div>
           <div className="mb-2"> ▼ ▲</div>
           <div className="mb-2">
@@ -156,10 +154,8 @@ export default function AWSBedrockRAG() {
           <div className="mb-2">
             └───────────────────────┬─────────────────────────────────────┘
           </div>
-          <div className="mb-2"> ↕</div>
           <div className="mb-2"> │</div>
           <div className="mb-2"> ┌──────────┴──────────┐</div>
-          <div className="mb-2"> ↕ ↕</div>
           <div className="mb-2"> │ │</div>
           <div className="mb-2"> ▼ ▲ ▼ ▲</div>
           <div className="mb-2">┌──────────────────┐ ┌──────────────────┐</div>
@@ -172,7 +168,6 @@ export default function AWSBedrockRAG() {
           </div>
           <div className="mb-2"> │ │</div>
           <div className="mb-2"> └──────────┬───────────────┘</div>
-          <div className="mb-2"> ↕</div>
           <div className="mb-2"> │</div>
           <div className="mb-2"> ▼</div>
           <div className="mb-2"> │</div>
@@ -856,23 +851,23 @@ export default function AWSBedrockRAG() {
         <h3 className="text-xl font-semibold mb-2">Technical Achievements</h3>
         <ul className="list-disc pl-6 space-y-2 mb-4">
           <li>
-            ✅ <strong>Scalable Architecture:</strong> Serverless design handles
+            <strong>Scalable Architecture:</strong> Serverless design handles
             varying workloads automatically
           </li>
           <li>
-            ✅ <strong>High Performance:</strong> Vector similarity search
-            returns results in milliseconds
+            <strong>High Performance:</strong> Vector similarity search returns
+            results in milliseconds
           </li>
           <li>
-            ✅ <strong>Accurate Responses:</strong> RAG approach ensures answers
+            <strong>Accurate Responses:</strong> RAG approach ensures answers
             are based on actual documents
           </li>
           <li>
-            ✅ <strong>Secure Implementation:</strong> Multi-layer security with
+            <strong>Secure Implementation:</strong> Multi-layer security with
             VPC, IAM, and encryption
           </li>
           <li>
-            ✅ <strong>Production-Ready:</strong> Infrastructure as Code enables
+            <strong>Reproducible:</strong> Infrastructure as Code enables
             reproducible deployments
           </li>
         </ul>
@@ -1067,8 +1062,8 @@ export default function AWSBedrockRAG() {
           This project demonstrates the power of combining AWS managed services
           with modern AI capabilities to solve real-world business challenges.
           By leveraging RAG architecture, vector databases, and large language
-          models, I've built a production-ready solution that transforms how
-          organizations access and interact with their internal documentation.
+          models, I built a solution that changes how organizations access and
+          interact with their internal documentation.
         </p>
         <p className="mb-4">
           The system's serverless architecture ensures scalability and
@@ -1093,7 +1088,7 @@ export default function AWSBedrockRAG() {
           </li>
           <li>
             <strong>Security First:</strong> Multi-layer security is essential
-            for enterprise applications
+            for applications that hold internal documents
           </li>
           <li>
             <strong>User Experience Matters:</strong> Intuitive interfaces make
@@ -1123,7 +1118,7 @@ export default function AWSBedrockRAG() {
             <strong>Project Duration:</strong> 2 months
           </li>
           <li>
-            <strong>Status:</strong> Production-ready, deployed and tested
+            <strong>Status:</strong> Built once in November 2025. Not running.
           </li>
         </ul>
         <p className="mt-4 text-sm text-on-surface-variant">

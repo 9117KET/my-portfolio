@@ -20,7 +20,7 @@ export const posts: Post[] = [
     date: "November 5, 2024",
     category: "Article",
     description:
-      "A comprehensive guide to understanding basic machine learning concepts, algorithms, and their practical applications.",
+      "A guide to basic machine learning concepts, algorithms, and their practical applications.",
     content: "MLBasics",
     type: "Blog",
   },
@@ -86,7 +86,7 @@ export const posts: Post[] = [
     date: "February 15, 2025",
     category: "Project Breakdown",
     description:
-      "A detailed breakdown of the development process, challenges, and lessons learned while building KET Academy, an e-learning platform serving over 700 students in crisis-affected regions.",
+      "A detailed breakdown of the development process, challenges, and lessons learned while building KET Academy, an e-learning platform in crisis-affected regions that reached 700+ active students.",
     content: "KETAcademyJourney",
     type: "Blog",
   },
@@ -96,7 +96,7 @@ export const posts: Post[] = [
     date: "March 1, 2025",
     category: "Project Breakdown",
     description:
-      "An in-depth look at the development process, challenges, and lessons learned while building the Rate My Professor AI Assistant, a platform for students to anonymously rate professors and interact with an AI chat interface.",
+      "How I built the Rate My Professor AI Assistant, where students rate professors and ask a chat interface about them: the process, the problems and what I learned.",
     content: "RateProfessorJourney",
     type: "Blog",
   },
@@ -119,7 +119,7 @@ export const posts: Post[] = [
     content: "LLMUnderstanding",
     category: "Article",
     description:
-      "A comprehensive exploration of Large Language Models (LLMs), their architecture, training processes, and real-world applications. Learn how these sophisticated AI systems understand and generate human-like text, and discover their transformative impact on various industries.",
+      "A close look at Large Language Models (LLMs), their architecture, training processes, and real-world applications. Learn how these AI systems understand and generate human-like text, and how they are changing many industries.",
   },
   {
     type: "Blog",
@@ -129,7 +129,7 @@ export const posts: Post[] = [
     content: "AIHumanDev",
     category: "Article",
     description:
-      "An in-depth exploration of how to effectively leverage AI in software development while maintaining and enhancing human expertise. Learn practical strategies for combining AI tools with human creativity and problem-solving skills to create better software.",
+      "An in-depth look at how to use AI well in software development while keeping and growing human expertise. Learn practical strategies for combining AI tools with human creativity and problem-solving skills to create better software.",
   },
   {
     id: "code-reading-skills",
@@ -163,12 +163,11 @@ export const posts: Post[] = [
   },
   {
     id: "aws_bedrock_rag",
-    title:
-      "Building an Enterprise Document Query Platform with AWS Bedrock and RAG",
+    title: "Building a Document Query Platform with AWS Bedrock and RAG",
     date: "November 15, 2025",
     category: "Project Breakdown",
     description:
-      "A comprehensive guide to building a production-ready document query platform using Retrieval-Augmented Generation (RAG) with Amazon Bedrock, Aurora Serverless PostgreSQL, and Terraform. Learn how to transform organizational knowledge access with AI-powered semantic search.",
+      "How I built question answering over a set of documents with Retrieval-Augmented Generation (RAG) on Amazon Bedrock, Aurora Serverless PostgreSQL and Terraform, as the capstone of the AWS AI/ML Nanodegree.",
     content: "AWSBedrockRAG",
     type: "Blog",
   },
@@ -184,7 +183,8 @@ export const posts: Post[] = [
   },
   {
     id: "neo4j-genai-workshop",
-    title: "Neo4j Generative AI Workshop: Graph RAG, Knowledge Graphs & Retrieval",
+    title:
+      "Neo4j Generative AI Workshop: Graph RAG, Knowledge Graphs & Retrieval",
     date: "March 06, 2026",
     category: "Project Breakdown",
     description:
@@ -198,7 +198,7 @@ export const posts: Post[] = [
     date: "May 20, 2026",
     category: "Project Breakdown",
     description:
-      "I built an AI physics tutor that grounds Claude in a formal OWL ontology of Newtonian mechanics and measured whether it reduces hallucinations. The result was a 75% drop in hallucination rate - with a surprising accuracy trade-off that has implications for banking, automotive, healthcare, and any domain where AI explanation quality matters.",
+      "I built an AI physics tutor that grounds Claude in a formal OWL ontology of Newtonian mechanics and measured whether it reduces hallucinations. The hallucination rate fell from 26.7% to 6.7%, with a surprising accuracy trade-off that has implications for banking, automotive, healthcare, and any domain where AI explanation quality matters.",
     content: "OntologyPhysicsTutor",
     type: "Blog",
   },

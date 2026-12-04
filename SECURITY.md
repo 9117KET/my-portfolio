@@ -1,48 +1,38 @@
-# Security Policy
+# Security
 
-## Supported Versions
+## What this site is
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 0.0.x   | :white_check_mark: |
+A static site: HTML, JavaScript, CSS, fonts and images built by Vite and served by Vercel. It has
+no backend, no accounts, no forms and no database, and it sets no cookies. It stores one value in the
+browser, the colour theme, in `localStorage`. It holds no secrets: there are no API keys and no
+environment variables.
 
-## Reporting a Vulnerability
+## What is in place
 
-We take the security of our portfolio website seriously. If you discover a security vulnerability, please follow these steps:
+- Response headers, set in `vercel.json` for every path: `Content-Security-Policy`,
+  `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy:
+  strict-origin-when-cross-origin`, `Permissions-Policy` and `Strict-Transport-Security`
+  (without `preload`).
+- The Content Security Policy allows scripts, styles, fonts and connections from the site only,
+  with no inline script and no inline style: `default-src 'self'; script-src 'self'; style-src
+  'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src
+  https://open.spotify.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
+  object-src 'none'`. `vite preview` serves the same headers, so the end-to-end tests run under
+  this policy and fail on any violation.
+- No page contacts another host when it loads. Fonts are served from the site itself, not from a
+  font service. The Spotify player on the KET Academy podcast article loads only after a click,
+  in a sandboxed frame.
+- No source maps in the production build.
+- CI on every pull request: lint, typecheck, unit tests, build, end-to-end tests and
+  `npm audit --omit=dev --audit-level=high`, which fails on any advisory rated high or above
+  in a production dependency. The workflow's actions are pinned to commit SHAs and its token can only
+  read the repository.
 
-1. **Do Not** disclose the vulnerability publicly until it has been addressed
-2. Submit a detailed report to [kinlotangiri911@gmail.com]
-3. Include:
-   - Description of the vulnerability
-   - Steps to reproduce
-   - Potential impact
-   - Suggested fixes (if any)
-   - Your contact information
+## Reporting a problem
 
-## Security Measures
+Email **kinlotangiri1@gmail.com** with what you found, how to reproduce it and what it lets
+someone do. Please do not open a public issue for it.
 
-This portfolio website implements several security measures:
-
-1. Content Security Policy (CSP) headers
-2. XSS Protection
-3. CSRF Protection
-4. Secure HTTP Headers
-5. Regular dependency updates
-6. Automated security testing
-7. Code quality checks
-
-## Security Updates
-
-We regularly:
-
-- Update dependencies to patch security vulnerabilities
-- Run security audits
-- Review and update security policies
-- Monitor for potential security issues
-
-## Contact
-
-For security-related inquiries, please contact:
-
-- Email: [kinlotangiri911@gmail.com]
-- Security Policy: [https://kinloephraim.com/security-policy]
+It is the address the site shows, and the same contact is in
+[`/.well-known/security.txt`](https://www.kinloephraim.com/.well-known/security.txt)
+(source: `public/.well-known/security.txt`). An end-to-end test checks that the two match.
