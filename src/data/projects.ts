@@ -1,394 +1,302 @@
-import { Project } from "../types/project";
+import type { Project, ProjectGroup } from "../types/project";
 
-// Project details for the portfolio (resume-aligned; key projects with dates)
+export type { Project, ProjectGroup, ProjectLink } from "../types/project";
+
+// The nine projects on the site, in Work order: by group, then as listed.
+// Case study paragraphs come from the earlier project text and the matching
+// article; a section with nothing to say is left out. Earlier course projects
+// stay on GitHub only.
+
+export const projectGroups: ProjectGroup[] = [
+  "running",
+  "measured",
+  "built-once",
+];
+
+export const projectGroupLabels: Record<ProjectGroup, string> = {
+  running: "Running today",
+  measured: "Measured results",
+  "built-once": "Built once",
+};
+
 export const projects: Project[] = [
+  // Running today
   {
-    id: "ai-physics-tutor",
-    name: "Ontology-Enhanced AI Physics Tutor",
-    description:
-      "Bachelor thesis project: a web-based AI physics tutor that grounds Claude 3 Opus in a formal OWL ontology of Newtonian mechanics to reduce hallucinations. Achieved a 75% reduction in hallucination rate (26.7% to 6.7%, Cohen's d = 0.53) measured against the Force Concept Inventory, with a stateless JWT session model and serverless deployment on Vercel.",
-    github: "https://github.com/9117KET/ai-avatar-ontology-integration-poc",
-    features: [
-      "OWL/RDF ontology of Newtonian mechanics with 30+ concept nodes, prerequisites, formulae, and misconception flags",
-      "Four-level context extraction pipeline that retrieves structured ontology facts per student question before every API call",
-      "Adaptive student model tracking concept exposure, understanding level, and identified misconceptions per session",
-      "Anti-hallucination grounding via Claude system prompt - instructions in the system parameter rather than user turn for privilege isolation",
-      "Empirical evaluation using the Force Concept Inventory (FCI) with Cohen's d effect size and paired t-test",
-      "Stateless JWT rate limiting for serverless Vercel deployment with alphanumeric input validation and CSP headers",
-    ],
-    technologies: [
-      "Python",
-      "Flask",
-      "Claude 3 Opus",
-      "OWL/RDF",
-      "Owlready2",
-      "pandas",
-      "scipy",
-      "JWT",
-      "Vercel",
-    ],
-    // Demo hidden 15.10.2026: https://ai-avatar-ontology-integration-poc.vercel.app/ returns
-    // 500 FUNCTION_INVOCATION_FAILED. Restore once the Vercel project is redeployed.
-    category: "AI/ML",
-    year: 2025,
-    status: "Completed",
-  },
-  {
-    id: "infrarader-ai",
-    name: "InfraRadar AI",
-    description:
-      "Full-stack SaaS tracking infrastructure projects across 14 regions. Built 30+ Deno Edge Functions for AI research agents, Lemon Squeezy billing, and automated data ingestion from World Bank and AfDB feeds.",
-    github: "https://github.com/9117KET",
-    features: [
-      "Tracks infrastructure projects across 14 regions with real-time data ingestion",
-      "30+ Deno Edge Functions powering AI research agents and automated pipelines",
-      "Lemon Squeezy billing integration for subscription management",
-      "Automated data ingestion from World Bank and AfDB feeds",
-      "LangGraph agentic workflows for structured reasoning over graph data",
-    ],
-    technologies: [
-      "React 18",
-      "Supabase",
-      "OpenAI",
-      "LangGraph",
-      "Lemon Squeezy",
-    ],
-    demo: "https://infradarai.com",
-    category: "AI/ML",
-    year: 2026,
-    status: "In progress",
-    collaborators: ["Glen"],
-  },
-  {
-    id: "deepblock",
-    name: "Deepblock",
-    description:
-      "Deepblock is a daily deep-work planner that helps you time-block focused work sessions, track routines, and stay consistent with job applications, language practice, and personal projects.",
-    github: "https://github.com/9117KET/ket_deepwork",
-    features: [
-      "Daily sections including 3 must-dos, Morning routine, High/Medium/Low priority, and Night routine in a vertical, Notion-style layout",
-      "One-click day filling: copy from yesterday or from the last same weekday without creating duplicate tasks",
-      "Time-blocked tasks with 24-hour start times and optional durations that highlight when active until completed or elapsed",
-      "Gentle focus guidance with three beeps per task: at the start, midpoint, and end of the allocated time window",
-      "Drag-and-drop reordering of tasks within each section using a grip handle for quick reprioritization",
-      "Weekly overview, deep work timer, and rotating motivation quotes in a sticky sidebar for context and focus",
-      "Interactive onboarding tour and in-app Help modal, with planner state and user data persisted via Supabase and localStorage",
-    ],
-    technologies: [
+    slug: "infraradar",
+    name: "InfraRadar",
+    group: "running",
+    meta: "Started 2026, built and operated by me",
+    summary:
+      "Tracks large infrastructure projects across 14 regions, with data pulled from five development banks.",
+    lead: "A platform that tracks large infrastructure projects across 14 regions. It pulls project data from five development banks. I built it and I operate it.",
+    stack: [
       "React",
       "TypeScript",
-      "Vite",
-      "Tailwind CSS",
       "Supabase",
-      "PostgreSQL",
-      "localStorage",
+      "Deno Edge Functions",
+      "LangGraph",
     ],
-    demo: "https://ket-deepwork.vercel.app/",
-    category: "Fullstack",
-    year: 2026,
-    status: "In progress",
+    status: "Live, started January 2026",
+    live: true,
+    myPart: "I built it and I operate it.",
+    links: [{ label: "Open infradarai.com", href: "https://infradarai.com" }],
+    built: [
+      "Project data is collected automatically from development bank feeds, among them the World Bank and AfDB.",
+      "30+ Deno Edge Functions run the data collection and the AI research agents. The agents use LangGraph workflows to reason over the project data.",
+    ],
+    aside: {
+      title: "Running it",
+      items: [
+        "An ingestion job once stalled for nine days and no alert fired.",
+      ],
+    },
+    selected: 1,
   },
   {
-    id: "aws-bedrock-kb",
-    name: "AWS Bedrock Knowledge Base",
-    description:
-      "End-to-end RAG assistant using Terraform, Amazon Bedrock, and Claude 3 for company internal document Q&A. Production-ready document query platform with semantic search over organizational knowledge.",
-    github: "https://github.com/9117KET/RAG_document_Query_bedrock",
-    features: [
-      "RAG pipeline with Bedrock Knowledge Base and Claude 3",
-      "Terraform-managed infrastructure (Aurora Serverless, S3, Bedrock)",
-      "Semantic search over internal documentation",
-      "Secure, scalable Q&A for enterprise docs",
+    slug: "ket-academy",
+    name: "KET Academy",
+    group: "running",
+    meta: "Founder",
+    summary:
+      "An e-learning platform for secondary and high school students in Cameroon that reached 700+ active students.",
+    lead: "An e-learning platform for secondary and high school students in Cameroon that reached 700+ active students.",
+    stack: ["React", "Firebase"],
+    status: "Running",
+    live: true,
+    myPart: "Founder and lead developer.",
+    links: [
+      { label: "Open ket.academy", href: "https://ket.academy/" },
+      { label: "Read the write-up", href: "/blog/ket_academy_journey" },
     ],
-    technologies: [
-      "Generative AI",
-      "RAG",
+    problem: [
+      "Secondary and high school students in crisis-affected regions of Cameroon have few academic resources, and many live in areas with limited internet connectivity.",
+    ],
+    built: [
+      "An e-learning platform with academic resources for students preparing for national examinations, built with React and Firebase on an offline-first architecture.",
+      "I led a team of volunteers. The platform also trains youth ambassadors in educational technology.",
+    ],
+    result: ["The platform reached 700+ active students."],
+  },
+  {
+    slug: "deepblock",
+    name: "Deepblock",
+    group: "running",
+    meta: "2026",
+    summary: "A daily planner built around time blocks for focused work.",
+    lead: "A daily planner built around time blocks for focused work.",
+    stack: ["React", "TypeScript", "Supabase"],
+    status: "Live",
+    live: true,
+    myPart: "I built it.",
+    links: [
+      {
+        label: "Open the Deepblock app",
+        href: "https://ket-deepwork.vercel.app/",
+      },
+      {
+        label: "Source on GitHub",
+        href: "https://github.com/9117KET/ket_deepwork",
+      },
+      { label: "Read the write-up", href: "/blog/deepblock-journey" },
+    ],
+    built: [
+      "A planner that splits each day into sections: three must-dos, a morning routine, high, medium and low priority tasks, and a night routine.",
+      "Tasks have a start time and an optional duration and are highlighted while they run. A day can be filled by copying yesterday or the last same weekday, without duplicate tasks.",
+    ],
+  },
+
+  // Measured results
+  {
+    slug: "physics-tutor",
+    name: "Ontology-grounded physics tutor",
+    group: "measured",
+    meta: "Bachelor thesis, 2025",
+    summary:
+      "Hallucination rate fell from 26.7% to 6.7% when the tutor looked facts up in a physics ontology first.",
+    lead: "An LLM tutor that looks facts up in a formal model of Newtonian mechanics before it answers. The hallucination rate fell from 26.7% to 6.7%.",
+    stack: ["Python", "Flask", "Claude 3 Opus", "OWL/RDF", "Owlready2"],
+    status: "Finished December 2025. The live demo is offline.",
+    myPart: "All of it",
+    links: [
+      {
+        label: "View the source on GitHub",
+        href: "https://github.com/9117KET/ai-avatar-ontology-integration-poc",
+      },
+      { label: "Read the write-up", href: "/blog/ontology-physics-tutor" },
+    ],
+    problem: [
+      "A language model that tutors physics will sometimes state a wrong formula or agree with a student's mistake. A student who is still learning the topic cannot tell when the answer is wrong.",
+    ],
+    built: [
+      "I wrote an ontology of Newtonian mechanics in OWL: 30+ concepts with their prerequisites, formulas and the misconceptions students commonly hold about each.",
+      "When a student asks a question, the app finds the concepts involved, pulls their facts from the ontology and gives them to Claude 3 Opus together with the question. It also keeps a record of which concepts the student has seen and which misconceptions have come up.",
+    ],
+    result: [
+      "The hallucination rate was 26.7% without the ontology and 6.7% with it.",
+      "I measured both versions against the Force Concept Inventory, a standard test of how well someone understands Newtonian mechanics. The effect size was Cohen's d = 0.53.",
+    ],
+    aside: {
+      title: "What the ontology holds",
+      items: [
+        "30+ concepts of Newtonian mechanics",
+        "The prerequisites of each concept",
+        "Formulas",
+        "Misconceptions students commonly hold",
+      ],
+    },
+    selected: 3,
+  },
+  {
+    slug: "bmw-causal-ml",
+    name: "BMW causal ML hackathon",
+    group: "measured",
+    meta: "2024, team of four, 48 hours",
+    summary:
+      "We narrowed 370+ production sensors to about 40 signals. BMW engineers confirmed two of the root-cause pathways we found.",
+    lead: "Causal machine learning on BMW production data, to find what decides the quality of a car part. Built by a team of four in 48 hours.",
+    stack: ["Python", "DoWhy", "Streamlit"],
+    status: "Finished, 29 November to 1 December 2024",
+    myPart: "One of a team of four.",
+    links: [],
+    problem: [
+      "BMW production data held readings from 370+ sensors. The task was to find which factors decide whether a car part passes its quality check.",
+    ],
+    built: [
+      "We cleaned and prepared the sensor data, built causal models with DoWhy and made a Streamlit dashboard to explore the results.",
+    ],
+    result: [
+      "We narrowed 370+ production sensors to about 40 signals. BMW engineers confirmed two of the root-cause pathways we found.",
+    ],
+  },
+  {
+    slug: "forecast-ladder",
+    name: "forecast-ladder",
+    group: "measured",
+    meta: "Public repository",
+    summary:
+      "Compares eight forecasting models on 300 retail sales series, from simple baselines to a zero-shot foundation model. 112 tests.",
+    lead: "Compares eight forecasting models on 300 retail sales series, from simple baselines to a zero-shot foundation model. 112 tests.",
+    stack: ["Python", "statsforecast", "LightGBM", "N-HiTS", "Chronos-Bolt"],
+    status: "Finished",
+    myPart: "",
+    links: [
+      {
+        label: "Source on GitHub",
+        href: "https://github.com/9117KET/forecast-ladder",
+      },
+    ],
+  },
+
+  // Built once
+  {
+    slug: "bedrock-document-qa",
+    name: "Document Q&A on AWS Bedrock",
+    group: "built-once",
+    meta: "2025, capstone of the AWS AI/ML Nanodegree",
+    summary:
+      "Question answering over a set of documents, built on a Bedrock Knowledge Base. The whole stack is set up to run on Terraform.",
+    lead: "A question-and-answer system over a set of documents, built on a Bedrock Knowledge Base. The whole stack is set up to run on Terraform.",
+    stack: [
       "Terraform",
-      "AWS Bedrock",
+      "Bedrock",
+      "Aurora PostgreSQL",
+      "pgvector",
+      "S3",
       "Claude 3",
     ],
-    demo: "https://github.com/9117KET",
-    category: "AI/ML",
+    status: "Built once in November 2025. Not running.",
+    myPart: "",
+    links: [
+      {
+        label: "Source on GitHub",
+        href: "https://github.com/9117KET/RAG_document_Query_bedrock",
+      },
+      { label: "Read the write-up", href: "/blog/aws_bedrock_rag" },
+    ],
+    built: [
+      "A question-answering assistant over a set of internal documents, built on a Bedrock Knowledge Base with Claude 3.",
+      "Documents are stored in S3. Bedrock splits and embeds them, the vectors go into Aurora PostgreSQL with pgvector, and Claude 3 answers from the matching passages. Terraform sets up the whole stack.",
+    ],
+    aside: {
+      title: "How a question is answered",
+      ordered: true,
+      items: [
+        "Documents are stored in S3.",
+        "Bedrock splits and embeds them.",
+        "Vectors go into Aurora with pgvector.",
+        "Claude 3 answers from the matching passages.",
+      ],
+    },
+    selected: 2,
   },
   {
-    id: "academy",
-    name: "KET Academy",
-    description:
-      "KET Academy is an advanced e-learning platform designed to provide high-quality academic resources to secondary and high school students in Cameroon, with a particular focus on those affected by crises or natural disasters. The platform empowers youth ambassadors with educational technology skills while delivering tailored resources to support students' unique learning journeys. This project represents one of my core motivations for pursuing Computer Science: creating technology that expands educational access in underserved regions.",
-    features: [
-      "Comprehensive academic resources specifically tailored for students in crisis-affected regions",
-      "Educational technology training modules to enhance student digital literacy skills",
-      "Specialized content design for learners in areas with limited internet connectivity",
-      "Fully responsive interface ensuring accessibility across various devices and platforms",
-      "Over 700 active users since the initial platform launch, with consistent growth in user engagement",
-    ],
-    technologies: [
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Node.js",
-      "Express",
-      "MongoDB",
-    ],
-    demo: "https://ket.academy/",
-    category: "Fullstack",
-  },
-  {
-    id: "rate-professor",
+    slug: "rate-my-professor",
     name: "Rate My Professor",
-    description:
-      "Full-stack review system with RAG, GPT-4 and Pinecone; secure API integration and chat UI. Enables students to anonymously rate professors and get context-aware recommendations from real feedback. (December 2024)",
-    github: "https://github.com/9117KET/rate-my-professor.git",
-    features: [
-      "Advanced RAG Implementation: Utilizes OpenAI and Pinecone technologies for sophisticated review analysis and contextual insights",
-      "High-Performance Semantic Search: Enables nuanced queries across professor reviews using vector embedding technology",
-      "Responsive Real-time Chat: Features a dynamic interface with streaming responses from GPT-4 for interactive user experience",
-      "Enterprise-Grade Error Handling: Implements robust error management systems for reliable API integrations",
-      "Intuitive User Interface: Material-UI based design with dynamic content streaming for seamless user interactions",
+    group: "built-once",
+    meta: "2024, tested with 25 students",
+    summary:
+      "Students ask about professors in plain language and get answers drawn from student reviews. I also wrote up the GDPR problem it raised.",
+    lead: "Students ask about professors in plain language and get answers drawn from student reviews. I also wrote up the GDPR problem it raised.",
+    stack: ["Next.js", "TypeScript", "GPT-4", "Pinecone", "Prisma"],
+    status: "Built December 2024. Not public.",
+    myPart: "",
+    links: [
+      {
+        label: "Source on GitHub",
+        href: "https://github.com/9117KET/rate-my-professor",
+      },
+      { label: "Read how I built it", href: "/blog/rate_professor_journey" },
+      { label: "Read the GDPR write-up", href: "/blog/rate-professor-legal" },
     ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "OpenAI GPT-4",
-      "Pinecone",
-      "Material-UI",
-      "Prisma",
-      "PostgreSQL",
+    problem: [
+      "Students choosing between courses had no easy way to learn from each other about professors. The existing review system collected feedback once, at the end of the semester.",
     ],
-    demo: "https://rate-my-professor-seven.vercel.app/",
-    category: "AI/ML",
+    built: [
+      "A chat interface where students ask about professors in plain language. Reviews are turned into vectors and stored in Pinecone, and GPT-4 answers from the matching reviews, streaming its reply.",
+    ],
+    result: [
+      "Tested with 25 students.",
+      "The project raised a GDPR problem, which I wrote up in a separate article.",
+    ],
   },
   {
-    id: "ai-chatbot",
-    name: "AI Chat Bot",
-    description:
-      "A sophisticated full-stack conversational application built with Next.js and OpenAI's GPT-3.5 API. The platform features real-time message streaming, secure server-side API integration, and an elegantly designed responsive interface optimized for natural, engaging conversations. The application implements efficient state management for seamless interaction history preservation.",
-    github: "https://github.com/9117KET/ai-chatbot",
-    features: [
-      "Optimized Message Streaming: Implements instant message updates and smooth typing animations using React's advanced hooks",
-      "Secure API Architecture: Server-side implementation of OpenAI's GPT-3.5 API with robust authentication and error handling",
-      "Intuitive User Experience: Material-UI based interface with custom-designed conversation bubbles and visual feedback",
-      "Efficient Context Management: Sophisticated handling of conversation history enabling contextually relevant responses",
-      "Adaptive Design System: Fully responsive chat interface with optimized layouts for mobile, tablet, and desktop experiences",
+    slug: "paraquake",
+    name: "ParaQuake",
+    group: "built-once",
+    meta: "Public repository",
+    summary:
+      "A parametric earthquake trigger and pricing model that uses USGS earthquake data.",
+    lead: "A parametric earthquake trigger and pricing model that uses USGS earthquake data.",
+    stack: ["Python", "LangGraph"],
+    status: "Repository only",
+    myPart: "",
+    links: [
+      {
+        label: "Source on GitHub",
+        href: "https://github.com/9117KET/paraquake",
+      },
     ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Material-UI",
-      "OpenAI API",
-      "React Hooks",
-      "Tailwind CSS",
-    ],
-    demo: "https://github.com/9117KET/ai-chatbot",
-    category: "AI/ML",
-  },
-  {
-    id: "aiflashcard",
-    name: "AI Flashcard",
-    description:
-      "AI Flashcard is an intelligent learning tool that uses AI to generate personalized flashcards for studying. This platform allows users to input topics and receive flashcards, multiple-choice questions, and videos tailored to their learning preferences, helping them retain information more effectively.",
-    github: "https://github.com/9117KET/AI-Flashcards",
-    features: [
-      "AI-Generated Flashcards: Automatically creates personalized flashcards based on user-inputted topics.",
-      "Multiple Learning Formats: Offers multiple-choice questions and videos in addition to flashcards.",
-      "Learning Progress Tracking: Keeps track of user progress and suggests areas for improvement.",
-      "Customizable Flashcards: Allows users to edit and organize their flashcards for better retention.",
-      "Responsive Design: Fully responsive and optimized for various devices and platforms.",
-    ],
-    technologies: [
-      "React",
-      "Node.js",
-      "Express.js",
-      "Tailwind CSS",
-      "Firebase",
-      "OpenAI API",
-    ],
-    demo: "https://github.com/9117KET/AI-Flashcards",
-    category: "AI/ML",
-  },
-  {
-    id: "expenses",
-    name: "Expenses Tracker",
-    description:
-      "Expense Tracker is a simple and efficient full stack web application that helps keep track of your spending. With a user-friendly interface, you can easily log your expenses, categorize them, and see a detailed history. The app provides insights into your financial habits and helps you manage your budget effectively.",
-    github: "https://github.com/9117KET/Expense_Tracker",
-    features: [
-      "User Authentication: Securely log in and manage your personal expenses.",
-      "Expenses Logging: Add new expenses with details such as date, category, description, and amount.",
-      "Expenses Categories, History, and Summary: View expenses based on categories and check summaries for better budget management.",
-      "Handy Search and Filter Options: Easily find specific expenses or categories with search and filter functionalities.",
-      "Responsive Design: Fully adaptable to different screen sizes and devices.",
-    ],
-    technologies: [
-      "HTML 5",
-      "Tailwind",
-      "TypeScript",
-      "React",
-      "Node.js",
-      "Express.js",
-      "Firebase",
-    ],
-    demo: "https://github.com/9117KET/Expense_Tracker",
-    category: "Fullstack",
-  },
-  {
-    id: "assistantai",
-    name: "AI Customer Assistant Bot",
-    description:
-      "AssistantAI is an AI-powered customer assistant chatbot built with Java and Spring Boot. It is designed to provide intelligent and adaptive customer service, improving user experience and efficiency.",
-    github: "https://github.com/9117KET/aicustomersupport",
-    features: [
-      "Natural Language Processing (NLP): Understands and responds to customer queries in natural language.",
-      "Contextual Awareness: Maintains conversation context to provide relevant answers.",
-      "Strict Information Provision: Provides responses within set guidelines to ensure accuracy and relevance.",
-      "Platform Integration: Can be easily integrated with various platforms, such as websites, mobile apps, and CRM systems.",
-      "Customizable and Scalable: Easily adaptable to specific business needs and scalable to support growing customer bases.",
-    ],
-    technologies: [
-      "Java",
-      "Spring Boot",
-      "MySQL",
-      "Tailwind CSS",
-      "Vanilla TypeScript",
-      "OpenAI GPT",
-      "Groq API",
-    ],
-    demo: "https://github.com/9117KET/aicustomersupport",
-    category: "AI/ML",
-  },
-  {
-    id: "portfolio",
-    name: "My Portfolio Websites",
-    description:
-      "This project, which I assume you are currently on reading this information, was developed with TypeScript, Tailwind CSS, and React. It showcases my skills, projects, experiences, and accomplishments in a professional and interactive manner. The website is fully responsive and user-friendly, designed to provide an engaging experience for visitors.",
-    github: "https://github.com/9117KET/my-portfolio.git",
-    features: [
-      "Project Showcase: Displays my portfolio projects with detailed descriptions, technologies used, and links to demos and repositories.",
-      "Responsive Design: Fully optimized for various devices, including desktops, tablets, and smartphones.",
-      "Dark and Light Modes: Offers a toggle feature to switch between dark and light themes.",
-      "Dynamic Navigation: Smooth and intuitive navigation with categorized sections.",
-      "Customizable Content: Designed to be easily updated with new projects, experiences, and achievements.",
-    ],
-    technologies: ["TypeScript", "React", "Tailwind CSS", "Vercel"],
-    demo: "https://my-portfolio-xi-flame-14.vercel.app/",
-    category: "Fullstack",
-  },
-  {
-    id: "iot-framework",
-    name: "IoT Course Recommendation Framework",
-    description:
-      "Recommendation framework that processes user preferences to suggest personalized IoT course paths from 300+ catalog, serving 1500+ users. Built during internship at WaziUp e.V. (October 2024).",
-    github: "https://github.com/9117KET/IoTTest.git",
-    features: [
-      "Smart Course Recommendations: Analyzes user preferences and learning goals to suggest relevant IoT courses.",
-      "Interactive Course Explorer: User-friendly interface for browsing and discovering IoT courses.",
-      "Personalized Learning Paths: Creates customized learning journeys based on user skill levels and interests.",
-      "Course Analytics: Provides insights into course popularity and user engagement.",
-      "Serves over 1500+ users with recommendations from a catalog of 300+ IoT courses.",
-    ],
-    technologies: ["JavaScript", "HTML5", "CSS"],
-    demo: "https://github.com/9117KET/IoTTest.git",
-    category: "Fullstack",
-  },
-  {
-    id: "bmw-hackathon",
-    name: "BMW Causal ML Hackathon Project",
-    description:
-      "A machine learning project developed during a 3-day BMW Group hackathon, focusing on causal machine learning to predict car part quality. The project analyzed production data from over 370 sensors to identify factors affecting part quality and provide actionable recommendations for improving production outcomes.",
-    github:
-      "https://www.linkedin.com/posts/kinlo-ephriam-tangiri-a70113218_causal-machine-learning-activity-7269276878039834626-CKdF/?utm_source=share&utm_medium=member_desktop",
-    features: [
-      "Causal ML Implementation: Built models using DoWhy and CausalLearn frameworks for quality prediction",
-      "Data Processing Pipeline: Developed robust data cleaning and preprocessing workflows for 370+ sensor inputs",
-      "Production Optimization: Generated actionable insights to improve OK outcomes and reduce NOK rates",
-      "Interactive Dashboard: Created visualization tools for real-time monitoring and analysis",
-      "Team Collaboration: Worked in an agile team environment to deliver results within 48+ hours",
-    ],
-    technologies: [
-      "Python",
-      "DoWhy",
-      "CausalLearn",
-      "Pandas",
-      "Scikit-learn",
-      "Plotly",
-      "Streamlit",
-    ],
-    demo: "https://www.linkedin.com/posts/kinlo-ephriam-tangiri-a70113218_causal-machine-learning-activity-7269276878039834626-CKdF/?utm_source=share&utm_medium=member_desktop",
-    category: "AI/ML",
-  },
-  {
-    id: "brain-tumor",
-    name: "Brain Tumor Classification",
-    description:
-      "A deep learning project that utilizes neural networks to classify MRI scans into three distinct types of brain diseases. The system processes brain MRI scans and generates comprehensive reports for neurosurgeons, providing quick and accurate disease classification results.",
-    github:
-      "https://github.com/9117KET/Brain-tumur-classification-with-Xception-and-cnn",
-    features: [
-      "Neural Network Model: Custom-built neural network for accurate classification of brain MRI scans",
-      "High-Speed Processing: Generates comprehensive reports in under 200ms",
-      "Multi-Disease Classification: Accurately categorizes scans into 3 distinct brain disease types",
-      "Large Dataset Handling: Successfully trained and tested on 1000+ MRI scans",
-      "Medical Report Generation: Creates detailed multimodal MRI reports for neurosurgeons",
-    ],
-    technologies: [
-      "Python",
-      "TensorFlow",
-      "Keras",
-      "OpenCV",
-      "NumPy",
-      "Pandas",
-      "Matplotlib",
-    ],
-    demo: "https://github.com/9117KET/Brain-tumur-classification-with-Xception-and-cnn",
-    category: "AI/ML",
-  },
-  {
-    id: "bank-churn",
-    name: "Bank Customer Churn Prediction",
-    description:
-      "An AI-powered system that analyzes banking customer data to predict potential churners. The project leverages multiple LLM models including Llama 3.1b and Groq to process a dataset of over 30,000 customers, providing automated personalized engagement solutions to improve customer retention.",
-    github: "https://github.com/9117KET/Customer-Churn-Prediction",
-    features: [
-      "Large-Scale Data Analysis: Processed and analyzed 30k+ customer records using advanced LLM models",
-      "Multi-Model Comparison: Evaluated and optimized predictions across five different LLM models",
-      "Feature Engineering: Implemented sophisticated data normalization and feature extraction techniques",
-      "Hyperparameter Optimization: Fine-tuned model parameters to maximize prediction accuracy",
-      "Automated Communication: Developed system for sending personalized retention emails based on predictions",
-    ],
-    technologies: [
-      "Python",
-      "Llama 3.1b",
-      "Groq",
-      "Vercel",
-      "Pandas",
-      "Scikit-learn",
-      "TensorFlow",
-    ],
-    demo: "https://github.com/9117KET/Customer-Churn-Prediction",
-    category: "AI/ML",
-  },
-  {
-    id: "image-gen",
-    name: "Real-time Image Generation with Natural Language",
-    description:
-      "A full-stack AI application that generates images based on natural language descriptions in real-time. Built with Next.js and TypeScript, the application features secure image storage using Vercel Blob storage and optimized image handling through Next.js image components.",
-    github: "https://github.com/9117KET/ai-image-generator",
-    features: [
-      "Real-time Generation: Creates images instantly based on text descriptions using AI",
-      "Secure Storage: Implements Vercel Blob storage for reliable image management",
-      "Optimized Performance: Utilizes Next.js image component for efficient image loading and display",
-      "Error Handling: Robust system with user-friendly feedback and loading states",
-      "Responsive Design: Fully adaptable interface with Tailwind CSS styling",
-    ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Vercel",
-      "AI API",
-      "Blob Storage",
-    ],
-    demo: "https://github.com/9117KET/ai-image-generator",
-    category: "AI/ML",
   },
 ];
+
+export function projectBySlug(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}
+
+/** Every group, in order, with its projects in Work order. */
+export function projectsByGroup(): Record<ProjectGroup, Project[]> {
+  const groups: Record<ProjectGroup, Project[]> = {
+    running: [],
+    measured: [],
+    "built-once": [],
+  };
+  for (const project of projects) groups[project.group].push(project);
+  return groups;
+}
+
+/** The three projects on Home, in their order there. */
+export function selectedProjects(): Project[] {
+  return projects
+    .filter((project) => project.selected !== undefined)
+    .sort((a, b) => (a.selected ?? 0) - (b.selected ?? 0));
+}

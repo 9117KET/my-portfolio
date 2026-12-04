@@ -8,6 +8,21 @@ module.exports = {
     "plugin:jsx-a11y/recommended",
   ],
   ignorePatterns: ["dist", ".eslintrc.cjs"],
+  overrides: [
+    {
+      // Build scripts run in Node, not in the browser.
+      files: ["scripts/**/*.mjs"],
+      env: { browser: false, node: true, es2022: true },
+      parserOptions: { ecmaVersion: 2022, sourceType: "module" },
+    },
+    {
+      // Build scripts, configs and end-to-end specs read files from this
+      // repo or from a folder the developer names on the command line. No
+      // visitor input reaches these paths, so the rule only adds noise here.
+      files: ["scripts/**/*.mjs", "e2e/**/*.ts", "*.config.ts"],
+      rules: { "security/detect-non-literal-fs-filename": "off" },
+    },
+  ],
   parser: "@typescript-eslint/parser",
   plugins: ["react-refresh", "security", "jsx-a11y"],
   rules: {

@@ -1,45 +1,81 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// https://vitejs.dev/config/
+interface VercelConfig {
+  headers: { source: string; headers: { key: string; value: string }[] }[];
+}
+
+// The production headers live in vercel.json. `vite preview` serves the same
+// set, read from that file, so the end-to-end tests run under the exact
+// Content Security Policy the host sends. The dev server gets them without
+// the CSP: Vite injects an inline React refresh script that it would block.
+const vercel = JSON.parse(
+  readFileSync(new URL("./vercel.json", import.meta.url), "utf8"),
+) as VercelConfig;
+const siteHeaders = Object.fromEntries(
+  (vercel.headers.find((rule) => rule.source === "/(.*)")?.headers ?? []).map(
+    ({ key, value }) => [key, value],
+  ),
+);
+if (!siteHeaders["Content-Security-Policy"]) {
+  throw new Error("vercel.json has no Content-Security-Policy for /(.*)");
+}
+const devHeaders = Object.fromEntries(
+  Object.entries(siteHeaders).filter(
+    ([key]) => key !== "Content-Security-Policy",
+  ),
+);
+
+/** The package path after the last node_modules segment, or null for app code. */
+function packagePath(id: string): string | null {
+  const parts = id.split(/node_modules[\\/]/);
+  return parts.length > 1 ? parts[parts.length - 1].replace(/\\/g, "/") : null;
+}
+
+// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
   base: "/",
   build: {
     sourcemap: false,
     minify: "terser",
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        // Split by resolved module path rather than by package name. The
-        // array form silently stops matching when a dependency reorganises
-        // its entry points: after the react-router 6.30 bump it emitted an
-        // empty 0.03 kB vendor chunk and folded react into the router chunk.
-        manualChunks(id) {
-          if (!id.includes("node_modules")) return;
-          const path = id.split("node_modules/").pop() ?? "";
-          // react-router must be tested before react, it contains "react"
-          if (path.startsWith("react-router") || path.startsWith("@remix-run"))
-            return "router";
-          if (path.startsWith("@fortawesome")) return "icons";
-          if (path.startsWith("react-helmet")) return "helmet";
-          if (
-            path.startsWith("react/") ||
-            path.startsWith("react-dom/") ||
-            path.startsWith("scheduler/")
-          )
-            return "vendor";
+        // Three vendor chunks, matched by resolved module path rather than by
+        // package name (the name form folded react into the router chunk
+        // after the react-router 6.30 bump). Vite 8 bundles with Rolldown,
+        // where `manualChunks` is deprecated; these groups replace it. A
+        // group also captures what its modules import, so react goes first
+        // (highest priority): the router and helmet groups cannot take it.
+        codeSplitting: {
+          groups: [
+            {
+              name: "vendor",
+              priority: 3,
+              test: (id) =>
+                /^(?:react|react-dom|scheduler)\//.test(packagePath(id) ?? ""),
+            },
+            {
+              name: "router",
+              priority: 2,
+              test: (id) =>
+                /^(?:react-router|@remix-run)/.test(packagePath(id) ?? ""),
+            },
+            {
+              name: "helmet",
+              priority: 1,
+              test: (id) => (packagePath(id) ?? "").startsWith("react-helmet"),
+            },
+          ],
         },
       },
     },
   },
   server: {
-    headers: {
-      "X-Content-Type-Options": "nosniff",
-      "X-Frame-Options": "DENY",
-      "X-XSS-Protection": "1; mode=block",
-      "Referrer-Policy": "strict-origin-when-cross-origin",
-      "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-      "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
-    },
+    headers: devHeaders,
+  },
+  preview: {
+    headers: siteHeaders,
   },
 });

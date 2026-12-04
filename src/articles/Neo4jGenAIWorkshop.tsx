@@ -14,7 +14,7 @@ export default function Neo4jGenAIWorkshop() {
           This breakdown summarizes the Neo4j Generative AI Workshop (Knowledge
           Graphs, Graph RAG, and Retrieval), part of the Road to Node series. It
           focuses on concepts and practices that matter for building
-          production-ready, graph-powered RAG and AI applications.
+          graph-powered RAG and AI applications.
         </p>
         <div className="rounded-lg border border-outline-variant/40 p-4 bg-surface-container-low mb-4">
           <h3 className="text-lg font-semibold mb-2 text-on-surface">

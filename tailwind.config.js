@@ -1,44 +1,64 @@
 /** @type {import('tailwindcss').Config} */
+
+// A colour backed by a CSS variable in src/App.css, so light and dark switch
+// by class and Tailwind can still add an alpha (bg-accent/10).
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
-  // Paths to all template files - more specific for better purging
-  content: [
-    "./index.html",
-    "./src/**/*.{js,jsx,ts,tsx}",
-    "./src/**/*.css",
-    "./vercel.json",
-  ],
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}", "./src/**/*.css"],
   theme: {
     extend: {
       colors: {
-        // Semantic tokens backed by CSS variables (enables light/dark switching)
-        surface: "rgb(var(--surface) / <alpha-value>)",
-        background: "rgb(var(--background) / <alpha-value>)",
-        "on-surface": "rgb(var(--on-surface) / <alpha-value>)",
-        "on-background": "rgb(var(--on-background) / <alpha-value>)",
-        "on-surface-variant": "rgb(var(--on-surface-variant) / <alpha-value>)",
-        outline: "rgb(var(--outline) / <alpha-value>)",
-        "outline-variant": "rgb(var(--outline-variant) / <alpha-value>)",
+        // Colour tokens, defined in src/App.css
+        ground: token("ground"),
+        surface: token("surface"),
+        ink: token("ink"),
+        "ink-soft": token("ink-soft"),
+        muted: token("muted"),
+        rule: token("rule"),
+        "control-border": token("control-border"),
+        accent: token("accent"),
+        "on-accent": token("on-accent"),
+        "status-live": token("status-live"),
+        "inverse-ground": token("inverse-ground"),
+        "inverse-ink": token("inverse-ink"),
+        "inverse-muted": token("inverse-muted"),
+        "inverse-link": token("inverse-link"),
+        error: token("error"),
 
-        "surface-container-lowest":
-          "rgb(var(--surface-container-lowest) / <alpha-value>)",
-        "surface-container-low":
-          "rgb(var(--surface-container-low) / <alpha-value>)",
-        "surface-container": "rgb(var(--surface-container) / <alpha-value>)",
-        "surface-container-high":
-          "rgb(var(--surface-container-high) / <alpha-value>)",
-        "surface-container-highest":
-          "rgb(var(--surface-container-highest) / <alpha-value>)",
-        "surface-variant": "rgb(var(--surface-variant) / <alpha-value>)",
-
-        primary: "rgb(var(--primary) / <alpha-value>)",
-        "primary-container": "rgb(var(--primary-container) / <alpha-value>)",
-        "on-primary": "rgb(var(--on-primary) / <alpha-value>)",
-        error: "rgb(var(--error) / <alpha-value>)",
+        // Legacy names still used by src/articles. They point at the new tokens so nothing renders unstyled.
+        // Remove once nothing uses them.
+        primary: token("accent"),
+        "on-primary": token("on-accent"),
+        background: token("ground"),
+        "on-background": token("ink"),
+        "on-surface": token("ink"),
+        "on-surface-variant": token("muted"),
+        outline: token("muted"),
+        "outline-variant": token("rule"),
+        "surface-container-lowest": token("surface"),
+        "surface-container-low": token("ground"),
+        "surface-container": token("ground"),
+        "surface-container-high": token("ground"),
+        "surface-container-highest": token("surface"),
+        "surface-variant": token("ground"),
       },
       fontFamily: {
-        headline: ["Inter", "sans-serif"],
-        body: ["Inter", "sans-serif"],
-        label: ["Space Grotesk", "monospace"],
+        heading: [
+          '"Bricolage Grotesque Variable"',
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
+        body: ['"IBM Plex Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+        // Legacy names, same as above.
+        headline: [
+          '"Bricolage Grotesque Variable"',
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
+        label: ['"IBM Plex Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
         // Real monospace: code blocks and <pre> depend on this via preflight.
         mono: [
           "ui-monospace",
@@ -49,8 +69,15 @@ export default {
           "monospace",
         ],
       },
-    }, // Extend Tailwind's default theme
+      borderRadius: {
+        control: "6px",
+        panel: "8px",
+      },
+      maxWidth: {
+        container: "1120px",
+      },
+    },
   },
-  plugins: [], // Tailwind plugins
-  darkMode: "selector", // Dark mode configuration
+  plugins: [],
+  darkMode: "selector",
 };

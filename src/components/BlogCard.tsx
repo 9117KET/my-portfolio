@@ -1,15 +1,22 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import { memo } from "react";
+import { Link } from "react-router";
+import { formatDate } from "../utils/Date";
+import { isoDate } from "./writing/posts";
 
 interface BlogCardProps {
+  id: string;
   title: string;
   date: string;
   category: string;
   description: string;
-  id: string;
 }
 
-const BlogCard = React.memo(function BlogCard({
+/**
+ * One post in the Writing list: date, title (an h2 that links to the post),
+ * the one-line description and the category as plain text. A row, not a
+ * card: no border box, no shadow, no hover lift.
+ */
+const BlogCard = memo(function BlogCard({
   id,
   title,
   date,
@@ -17,47 +24,20 @@ const BlogCard = React.memo(function BlogCard({
   description,
 }: BlogCardProps) {
   return (
-    <Link
-      to={`/blog/${id}`}
-      key={id}
-      className="cursor-pointer group w-full transition-all duration-300 flex flex-col rounded-xl border border-outline-variant/30 bg-surface-container-low shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:bg-surface-container-high overflow-hidden focus:outline-none focus:ring-2 focus:ring-primary/40"
-    >
-      <div className="p-6">
-        <div className="flex justify-between items-center mb-4">
-          <span className="px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary border border-primary/20 font-label uppercase tracking-wider">
-            {category}
-          </span>
-          <time className="text-sm text-on-surface-variant">{date}</time>
-        </div>
-
-        <h3 className="text-xl md:text-2xl font-bold mb-3 text-on-surface group-hover:text-primary transition-colors leading-tight">
+    <li className="border-b border-rule py-6">
+      <p className="text-[15px] text-muted">
+        <time dateTime={isoDate(date)}>{formatDate(date)}</time>, {category}
+      </p>
+      <h2 className="mt-1.5 text-[22px] leading-snug">
+        <Link
+          to={`/blog/${id}`}
+          className="text-ink no-underline hover:text-accent hover:underline"
+        >
           {title}
-        </h3>
-
-        <p className="text-on-surface-variant line-clamp-3 mb-4 leading-relaxed">
-          {description}
-        </p>
-
-        <div className="flex items-center justify-end">
-          <span className="inline-flex items-center text-primary group-hover:translate-x-1 transition-transform font-label uppercase tracking-wider text-xs">
-            Read more
-            <svg
-              className="w-4 h-4 ml-1"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </span>
-        </div>
-      </div>
-    </Link>
+        </Link>
+      </h2>
+      <p className="mt-2 text-ink-soft">{description}</p>
+    </li>
   );
 });
 

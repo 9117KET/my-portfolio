@@ -1,89 +1,13 @@
-import React, { Suspense, lazy } from "react";
+import React from "react";
 import ReactDOM from "react-dom/client";
-import {
-  createBrowserRouter,
-  createRoutesFromElements,
-  Route,
-  RouterProvider,
-} from "react-router-dom";
-import App from "./App.tsx";
+import { createBrowserRouter } from "react-router";
+// RouterProvider depends on react-dom, so v7 serves it from a deep import
+import { RouterProvider } from "react-router/dom";
 import { HelmetProvider } from "react-helmet-async";
 import ErrorBoundary from "./components/ErrorBoundary";
-import LoadingFallback from "./components/LoadingFallback";
+import { routes } from "./routes";
 
-// Lazy load pages for code splitting
-const About = lazy(() => import("./pages/About"));
-const Blog = lazy(() => import("./pages/Blog"));
-const Misc = lazy(() => import("./pages/Misc"));
-const Projects = lazy(() => import("./pages/Projects"));
-const Experience = lazy(() => import("./pages/Experience"));
-const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
-const NotFound = lazy(() => import("./pages/NotFound"));
-
-// Create a router instance using the createBrowserRouter function
-const router = createBrowserRouter(
-  createRoutesFromElements(
-    <Route path="/" element={<App />}>
-      <Route
-        path="/"
-        element={
-          <Suspense fallback={<LoadingFallback />}>
-            <About />
-          </Suspense>
-        }
-      />
-      <Route
-        path="projects"
-        element={
-          <Suspense fallback={<LoadingFallback />}>
-            <Projects />
-          </Suspense>
-        }
-      />
-      <Route
-        path="experience"
-        element={
-          <Suspense fallback={<LoadingFallback />}>
-            <Experience />
-          </Suspense>
-        }
-      />
-      <Route
-        path="blog"
-        element={
-          <Suspense fallback={<LoadingFallback />}>
-            <Blog />
-          </Suspense>
-        }
-      />
-      <Route
-        path="blog/:postId"
-        element={
-          <Suspense fallback={<LoadingFallback />}>
-            <BlogPostPage />
-          </Suspense>
-        }
-      />
-      <Route
-        path="misc"
-        element={
-          <Suspense fallback={<LoadingFallback />}>
-            <Misc />
-          </Suspense>
-        }
-      />
-      {/* Catch-all route for 404 */}
-      <Route
-        path="*"
-        element={
-          <Suspense fallback={<LoadingFallback />}>
-            <NotFound />
-          </Suspense>
-        }
-      />
-    </Route>,
-  ),
-);
+const router = createBrowserRouter(routes);
 
 // Render the application into the DOM
 const rootElement = document.getElementById("root");
@@ -97,10 +21,10 @@ ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
     <ErrorBoundary>
       <HelmetProvider>
-        {" "}
-        {/* Provides a context for managing changes to the document head*/}
-        <RouterProvider router={router} />{" "}
-        {/* Provides the router context to the application*/}
+        {/* useTransitions false keeps the v6 behaviour: router updates are
+        not wrapped in React.startTransition, so lazy pages still show the
+        loading fallback inside the shell. */}
+        <RouterProvider router={router} useTransitions={false} />
       </HelmetProvider>
     </ErrorBoundary>
   </React.StrictMode>,

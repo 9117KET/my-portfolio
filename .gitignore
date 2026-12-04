@@ -12,6 +12,17 @@ dist
 dist-ssr
 *.local
 
+# Environment files (an example with placeholders may be committed)
+.env*
+!.env.example
+
+# Orchestration working files (local only)
+.orchestration/
+
+# Playwright output
+test-results/
+playwright-report/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -27,8 +38,14 @@ dist-ssr
 
 # Documentation files (markdown)
 *.md
+!docs/**/*.md
+!/CLAUDE.md
 
 
 # Cursor IDE files
 .cursor
 *.cursor
+
+# Parallel end-to-end runs
+dist-e2e-*
+test-results-*
