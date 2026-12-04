@@ -1,8 +1,11 @@
 import {
   Suspense,
   lazy,
+  useEffect,
+  useRef,
   type ComponentType,
   type LazyExoticComponent,
+  type RefObject,
 } from "react";
 import ShareButton from "../components/ShareButton";
 import { isoDate } from "../components/writing/posts";
@@ -61,6 +64,27 @@ const body = [
   "[overflow-wrap:anywhere]",
 ].join(" ");
 
+/**
+ * Wide code blocks and tables scroll sideways inside themselves. A keyboard
+ * can only scroll what it can focus, so each one joins the tab order. The
+ * article arrives lazily, hence the observer.
+ */
+function useFocusableScrollRegions(ref: RefObject<HTMLElement>) {
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const mark = () => {
+      root.querySelectorAll<HTMLElement>("pre, table").forEach((el) => {
+        if (!el.hasAttribute("tabindex")) el.tabIndex = 0;
+      });
+    };
+    mark();
+    const observer = new MutationObserver(mark);
+    observer.observe(root, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [ref]);
+}
+
 interface BlogPostProps {
   title: string;
   date: string;
@@ -79,6 +103,8 @@ export default function BlogPost({
   description = "",
 }: BlogPostProps) {
   const Article = articles.get(content);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  useFocusableScrollRegions(bodyRef);
 
   return (
     <article>
@@ -103,7 +129,7 @@ export default function BlogPost({
         </div>
       </header>
 
-      <div className={`mt-10 border-t border-rule pt-2 ${body}`}>
+      <div ref={bodyRef} className={`mt-10 border-t border-rule pt-2 ${body}`}>
         {Article ? (
           <Suspense
             fallback={
