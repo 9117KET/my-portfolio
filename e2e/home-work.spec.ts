@@ -26,6 +26,30 @@ function watchErrors(page: Page): string[] {
   return errors;
 }
 
+test("On a wide screen the tagline spans the text and the portrait", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const heading = await page.locator("h1").boundingBox();
+  const portrait = await page
+    .getByAltText("Portrait of Kinlo Tangiri")
+    .boundingBox();
+  if (!heading || !portrait) throw new Error("heading or portrait not found");
+  // The heading sits above the portrait and its box reaches the portrait's right edge.
+  expect(heading.y + heading.height).toBeLessThanOrEqual(portrait.y);
+  expect(heading.x + heading.width).toBeGreaterThanOrEqual(
+    portrait.x + portrait.width - 1,
+  );
+  // The words themselves run past the middle of the portrait.
+  const textRight = await page.locator("h1").evaluate((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    return Math.max(...[...range.getClientRects()].map((rect) => rect.right));
+  });
+  expect(textRight).toBeGreaterThan(portrait.x + portrait.width / 2);
+});
+
 test("Home has the tagline as its one h1 and no page or console error", async ({
   page,
 }) => {
