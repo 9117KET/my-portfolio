@@ -14,12 +14,13 @@ const intro =
 export default function Opening() {
   return (
     <Container as="section" className="py-12 sm:py-[72px]">
-      <div className="flex flex-wrap items-end gap-10">
+      {/* The heading runs the full column, above the text and the portrait. */}
+      <h1 className="text-balance text-[clamp(38px,5.2vw,64px)] font-[650] leading-[1.04]">
+        {tagline}
+      </h1>
+      <div className="mt-7 flex flex-wrap items-end gap-10">
         <div className="min-w-0 flex-[999_1_560px]">
-          <h1 className="max-w-[17ch] text-[clamp(38px,5.2vw,68px)] font-[650] leading-[1.04]">
-            {tagline}
-          </h1>
-          <p className="mt-7 max-w-[34em] text-[19px] leading-normal text-ink-soft sm:text-[21px]">
+          <p className="max-w-[34em] text-[19px] leading-normal text-ink-soft sm:text-[21px]">
             {intro}
           </p>
           <p className="mt-4 max-w-[34em] border-l-[3px] border-accent pl-3.5 text-ink-soft">
